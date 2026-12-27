@@ -65,6 +65,14 @@ Simply run `gui.py` to launch the graphical interface. Enter health-related ques
 
 This chatbot is for informational purposes only and does not replace professional medical advice. For emergencies or serious health concerns, consult a qualified healthcare professional immediately.
 
+## Project Assets
+
+**Missing icon**: The `MedBot.jpg` file referenced in `gui.py` line 281 is not included in this repository. To run the desktop GUI:
+
+1. Add a `MedBot.jpg` image to the project root, or
+2. Replace `root.iconbitmap('MedBot.jpg')` in `gui.py` with `root.iconphoto(False, tkinter.PhotoImage())` and add a `root.wm_title("MedBot")` instead, or
+3. Use the Streamlit web app instead: `streamlit run app.py` (no image required)
+
 ## Contributing
 
 Contributions are welcome! Please open an issue first to discuss any changes.
