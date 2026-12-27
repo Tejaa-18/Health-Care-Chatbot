@@ -27,17 +27,21 @@ MedBot is an intelligent healthcare chatbot designed to provide immediate assist
 |-----------|------------|
 | NLP Engine | NLTK (Natural Language Toolkit) |
 | ML Framework | TensorFlow/Keras |
-| GUI Framework | Tkinter |
+| GUI Framework | Tkinter (Desktop) / Streamlit (Web) |
 | Model Format | SavedModel & H5 |
+| Web Framework | Streamlit |
 
 ## Installation
 
 ```bash
 # Install dependencies
-pip install nltk tensorflow numpy
+pip install nltk tensorflow numpy streamlit
 
-# Run the chatbot
+# Run the desktop GUI
 python gui.py
+
+# Or run the web application
+streamlit run app.py
 ```
 
 ## Usage
