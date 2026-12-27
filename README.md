@@ -1,15 +1,78 @@
 # Health-Care-Chatbot
 
-<img src="https://www.scnsoft.com/blog-pictures/healthcare/how-chatbots-and-ai-are-changing-the-healthcare-industry_1.png">
+<img src="https://www.scnsoft.com/blog-pictures/healthcare/how-chatbots-and-ai-are-changing-the-healthcare-industry_1.png" alt="Healthcare AI" width="100%" />
 
-    This chatbot will provide quick answers to FAQs by setting up rule-based keyword chatbots
-    with ¨if/then¨ logic. This chatbot will use a series of well-defined rules  to guide
-    customers through a series of menu options that can help answer their questions.
-    It will be there for customers 24/7 on their preferred channels, and simultaneously
-    handle more queries at once.
+## Overview
 
+MedBot is an intelligent healthcare chatbot designed to provide immediate assistance for common medical inquiries. Using Natural Language Processing (NLP) with NLTK and deep learning classification via TensorFlow/Keras, MedBot can recognize user intent and provide relevant responses.
 
+## Features
 
-<img src="https://miro.medium.com/max/875/1*69vLXZCjrJwdXytj0CTSiQ.jpeg">
+- **Symptom Detection**: Identifies potential health issues including:
+  - Common Cold
+  - Fever
+  - Diabetes
+  - Depression
+  - Asthma
 
-PS: Please do not forget to drop a star if you like it!
+- **24/7 Availability**: Instant responses without waiting times
+
+- **Prevention Guidance**: Offers evidence-based prevention tips and lifestyle recommendations
+
+- **Symptom-Specific Responses**: Tailored advice based on detected symptoms
+
+## Technology Stack
+
+| Component | Technology |
+|-----------|------------|
+| NLP Engine | NLTK (Natural Language Toolkit) |
+| ML Framework | TensorFlow/Keras |
+| GUI Framework | Tkinter |
+| Model Format | SavedModel & H5 |
+
+## Installation
+
+```bash
+# Install dependencies
+pip install nltk tensorflow numpy
+
+# Run the chatbot
+python gui.py
+```
+
+## Usage
+
+Simply run `gui.py` to launch the graphical interface. Enter health-related questions or symptoms in the text box and press Send to receive responses.
+
+## Project Structure
+
+```
+├── gui.py                    # Graphical user interface
+├── chatbot_py.py             # Core chatbot logic
+├── intents.json              # Intent definitions and responses
+├── chatbotmodel.h5           # Trained Keras model
+├── chatbot_model.model/      # TensorFlow SavedModel
+├── words.pkl                 # Processed vocabulary
+├── classes.pkl               # Intent classifications
+└── heart-disease.csv         # Dataset
+```
+
+## Medical Disclaimer
+
+This chatbot is for informational purposes only and does not replace professional medical advice. For emergencies or serious health concerns, consult a qualified healthcare professional immediately.
+
+## Contributing
+
+Contributions are welcome! Please open an issue first to discuss any changes.
+
+## License
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+![MedBot Logo](https://github.com/Tejaa-18/Health-Care-Chatbot/raw/main/gui.py)
+
+Created by Samarth Kumar Pal, Rakesh Kumar, Amber Kakkar, Akash Upadhyay
+
+⭐ Star this repository if you find it useful!
