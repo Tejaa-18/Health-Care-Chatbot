@@ -1,0 +1,8 @@
+*
+!app.py
+!requirements.txt
+!medbot
+!data/intents.json
+!models
+!.streamlit/config.toml
+**/__pycache__

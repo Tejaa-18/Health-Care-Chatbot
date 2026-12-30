@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"medbot/safety.py" = ["E501"] # Long regular expressions read better on one line.
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

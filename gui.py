@@ -1,283 +1,161 @@
-from tkinter import *
+"""MedBot desktop app: ``python gui.py``."""
+
 import time
-import tkinter.messagebox
+import tkinter as tk
+from tkinter import messagebox
 
-saved_username = ["You"]
-window_size = "500x500"
+from medbot import ChatEngine, __version__
+from medbot.engine import MAX_MESSAGE_LENGTH, ModelError
+
+FONTS = {
+    "Default": ("Verdana", 10),
+    "Times": ("Times", 12),
+    "Helvetica": ("Helvetica", 11),
+    "Fixed width": ("Courier", 11),
+}
+
+# window background, field background, text
+THEMES = {
+    "Default": ("#EEEEEE", "#FFFFFF", "#000000"),
+    "Dark": ("#2A2B2D", "#212121", "#FFFFFF"),
+    "Grey": ("#444444", "#4F4F4F", "#FFFFFF"),
+    "Blue": ("#263B54", "#1C2E44", "#FFFFFF"),
+    "Turquoise": ("#003333", "#336666", "#FFFFFF"),
+    "Hacker": ("#0F0F0F", "#0F0F0F", "#33FF33"),
+}
+
+WELCOME = (
+    "Hello! Ask me about colds, fever, diabetes, depression or asthma. I give general "
+    "information, not medical advice. In an emergency, call 112."
+)
 
 
-class ChatInterface(Frame):
+class ChatWindow:
+    def __init__(self, root: tk.Tk, engine: ChatEngine) -> None:
+        self.root = root
+        self.engine = engine
+        root.title("MedBot")
+        root.geometry("560x620")
+        root.minsize(380, 360)
+        self._build_menu()
 
-    def __init__(self, master=None):
-        Frame.__init__(self, master)
-        self.master = master
-        self.tl_bg = "#EEEEEE"
-        self.tl_bg2 = "#EEEEEE"
-        self.tl_fg = "#000000"
-        self.font = "Verdana 10"
+        self.chat_frame = tk.Frame(root, padx=8, pady=8)
+        self.input_frame = tk.Frame(root, padx=8)
+        self.status = tk.Label(root, anchor="w", padx=8, pady=6)
+        # Pack from the bottom up, so the input stays visible in a small window.
+        self.status.pack(side=tk.BOTTOM, fill=tk.X)
+        self.input_frame.pack(side=tk.BOTTOM, fill=tk.X)
+        self.chat_frame.pack(side=tk.TOP, fill=tk.BOTH, expand=True)
 
-        menu = Menu(self.master)
-        self.master.config(menu=menu, bd=5)
-        # Menu bar
+        scrollbar = tk.Scrollbar(self.chat_frame)
+        scrollbar.pack(side=tk.RIGHT, fill=tk.Y)
+        self.chat = tk.Text(
+            self.chat_frame,
+            state=tk.DISABLED,
+            wrap=tk.WORD,
+            padx=8,
+            pady=8,
+            width=10,
+            height=1,
+            yscrollcommand=scrollbar.set,
+        )
+        self.chat.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+        scrollbar.config(command=self.chat.yview)
 
-        # File
-        file = Menu(menu, tearoff=0)
-        menu.add_cascade(label="File", menu=file)
-        # file.add_command(label="Save Chat Log", command=self.save_chat)
-        file.add_command(label="Clear Chat", command=self.clear_chat)
-        #  file.add_separator()
-        file.add_command(label="Exit", command=self.chatexit)
+        self.entry = tk.Entry(self.input_frame)
+        self.entry.pack(side=tk.LEFT, fill=tk.X, expand=True, ipady=6)
+        self.send_button = tk.Button(self.input_frame, text="Send", width=8, command=self.send)
+        self.send_button.pack(side=tk.LEFT, padx=(8, 0), ipady=3)
+        self.entry.bind("<Return>", self.send)
+        self.entry.focus_set()
 
-        # Options
-        options = Menu(menu, tearoff=0)
+        self.set_font("Default")
+        self.set_theme("Default")
+        self.clear()
+
+    def _build_menu(self) -> None:
+        menu = tk.Menu(self.root)
+        self.root.config(menu=menu)
+
+        file_menu = tk.Menu(menu, tearoff=0)
+        file_menu.add_command(label="New conversation", command=self.clear)
+        file_menu.add_command(label="Exit", command=self.root.destroy)
+        menu.add_cascade(label="File", menu=file_menu)
+
+        options = tk.Menu(menu, tearoff=0)
+        for label, names, action in (
+            ("Font", FONTS, self.set_font),
+            ("Color theme", THEMES, self.set_theme),
+        ):
+            submenu = tk.Menu(options, tearoff=0)
+            for name in names:
+                submenu.add_command(label=name, command=lambda n=name, a=action: a(n))
+            options.add_cascade(label=label, menu=submenu)
         menu.add_cascade(label="Options", menu=options)
 
-        # font
-        font = Menu(options, tearoff=0)
-        options.add_cascade(label="Font", menu=font)
-        font.add_command(label="Default", command=self.font_change_default)
-        font.add_command(label="Times", command=self.font_change_times)
-        font.add_command(label="System", command=self.font_change_system)
-        font.add_command(label="Helvetica", command=self.font_change_helvetica)
-        font.add_command(label="Fixedsys", command=self.font_change_fixedsys)
+        help_menu = tk.Menu(menu, tearoff=0)
+        help_menu.add_command(label="About MedBot", command=self.show_about)
+        menu.add_cascade(label="Help", menu=help_menu)
 
-        # color theme
-        color_theme = Menu(options, tearoff=0)
-        options.add_cascade(label="Color Theme", menu=color_theme)
-        color_theme.add_command(label="Default", command=self.color_theme_default)
-        # color_theme.add_command(label="Night",command=self.)
-        color_theme.add_command(label="Grey", command=self.color_theme_grey)
-        color_theme.add_command(label="Blue", command=self.color_theme_dark_blue)
+    def show_about(self) -> None:
+        messagebox.showinfo(
+            "About MedBot",
+            f"MedBot {__version__}\n\n"
+            "General health information, not medical advice.\n\n"
+            "Created by Samarth Kumar Pal, Rakesh Kumar, Amber Kakkar and Akash Upadhyay.",
+        )
 
-        color_theme.add_command(label="Torque", command=self.color_theme_turquoise)
-        color_theme.add_command(label="Hacker", command=self.color_theme_hacker)
-        # color_theme.add_command(label='Mkbhd',command=self.MKBHD)
+    def set_font(self, name: str) -> None:
+        self.chat.config(font=FONTS[name])
+        self.entry.config(font=FONTS[name])
 
-        help_option = Menu(menu, tearoff=0)
-        menu.add_cascade(label="Help", menu=help_option)
-        # help_option.add_command(label="Features", command=self.features_msg)
-        help_option.add_command(label="About MedBot", command=self.msg)
-        help_option.add_command(label="Developers", command=self.about)
+    def set_theme(self, name: str) -> None:
+        window, field, text = THEMES[name]
+        for widget in (self.root, self.chat_frame, self.input_frame):
+            widget.config(bg=window)
+        self.status.config(bg=window, fg=text)
+        self.chat.config(bg=field, fg=text)
+        self.entry.config(bg=field, fg=text, insertbackground=text)
+        self.send_button.config(bg=field, fg=text, activebackground=window, activeforeground=text)
 
-        self.text_frame = Frame(self.master, bd=6)
-        self.text_frame.pack(expand=True, fill=BOTH)
+    def write(self, text: str) -> None:
+        self.chat.config(state=tk.NORMAL)
+        self.chat.insert(tk.END, text + "\n\n")
+        self.chat.config(state=tk.DISABLED)
+        self.chat.see(tk.END)
 
-        # scrollbar for text box
-        self.text_box_scrollbar = Scrollbar(self.text_frame, bd=0)
-        self.text_box_scrollbar.pack(fill=Y, side=RIGHT)
+    def clear(self) -> None:
+        self.chat.config(state=tk.NORMAL)
+        self.chat.delete("1.0", tk.END)
+        self.chat.config(state=tk.DISABLED)
+        self.status.config(text="No messages sent")
+        self.write(f"MedBot: {WELCOME}")
 
-        # contains messages
-        self.text_box = Text(self.text_frame, yscrollcommand=self.text_box_scrollbar.set, state=DISABLED,
-                             bd=1, padx=6, pady=6, spacing3=8, wrap=WORD, bg=None, font="Verdana 10", relief=GROOVE,
-                             width=10, height=1)
-        self.text_box.pack(expand=True, fill=BOTH)
-        self.text_box_scrollbar.config(command=self.text_box.yview)
-
-        # frame containing user entry field
-        self.entry_frame = Frame(self.master, bd=1)
-        self.entry_frame.pack(side=LEFT, fill=BOTH, expand=True)
-
-        # entry field
-        self.entry_field = Entry(self.entry_frame, bd=1, justify=LEFT)
-        self.entry_field.pack(fill=X, padx=6, pady=6, ipady=3)
-        # self.users_message = self.entry_field.get()
-
-        # frame containing send button and emoji button
-        self.send_button_frame = Frame(self.master, bd=0)
-        self.send_button_frame.pack(fill=BOTH)
-
-        # send button
-        self.send_button = Button(self.send_button_frame, text="Send", width=5, relief=GROOVE, bg='white',
-                                  bd=1, command=lambda: self.send_message_insert(None), activebackground="#FFFFFF",
-                                  activeforeground="#000000")
-        self.send_button.pack(side=LEFT, ipady=8, expand=True)
-        self.master.bind("<Return>", self.send_message_insert)
-        self.last_sent_label(date="No messages sent.")
-
-    def last_sent_label(self, date):
-
-        try:
-            self.sent_label.destroy()
-        except AttributeError:
-            pass
-
-        self.sent_label = Label(self.entry_frame, font="Verdana 7", text=date, bg=self.tl_bg2, fg=self.tl_fg)
-        self.sent_label.pack(side=LEFT, fill=BOTH, padx=3)
-
-    def clear_chat(self):
-        self.text_box.config(state=NORMAL)
-        self.last_sent_label(date="No messages sent.")
-        self.text_box.delete(1.0, END)
-        self.text_box.delete(1.0, END)
-        self.text_box.config(state=DISABLED)
-
-    def chatexit(self):
-        exit()
-
-    def msg(self):
-        tkinter.messagebox.showinfo("MedBot v1.0",
-                                    'MedBot is a chatbot for answering health related queries\nIt is based on retrival-based NLP using pythons NLTK tool-kit module\nGUI is based on Tkinter\nIt can answer questions regarding users health status')
-
-    def about(self):
-        tkinter.messagebox.showinfo("MedBot Developers",
-                                    "1.Samarth Kumar Pal\n2.Rakesh Kumar\n3.Amber Kakkar\n4.Akash Upadhyay")
-
-    def send_message_insert(self, message):
-        user_input = self.entry_field.get()
-        pr1 = "Human : " + user_input + "\n"
-        self.text_box.configure(state=NORMAL)
-        self.text_box.insert(END, pr1)
-        self.text_box.configure(state=DISABLED)
-        self.text_box.see(END)
-        ob = chat(user_input)
-        pr = "MedBot : " + ob + "\n"
-        self.text_box.configure(state=NORMAL)
-        self.text_box.insert(END, pr)
-        self.text_box.configure(state=DISABLED)
-        self.text_box.see(END)
-        self.last_sent_label(str(time.strftime("Last message sent: " + '%B %d, %Y' + ' at ' + '%I:%M %p')))
-        self.entry_field.delete(0, END)
-
-    def font_change_default(self):
-        self.text_box.config(font="Verdana 10")
-        self.entry_field.config(font="Verdana 10")
-        self.font = "Verdana 10"
-
-    def font_change_times(self):
-        self.text_box.config(font="Times")
-        self.entry_field.config(font="Times")
-        self.font = "Times"
-
-    def font_change_system(self):
-        self.text_box.config(font="System")
-        self.entry_field.config(font="System")
-        self.font = "System"
-
-    def font_change_helvetica(self):
-        self.text_box.config(font="helvetica 10")
-        self.entry_field.config(font="helvetica 10")
-        self.font = "helvetica 10"
-
-    def font_change_fixedsys(self):
-        self.text_box.config(font="fixedsys")
-        self.entry_field.config(font="fixedsys")
-        self.font = "fixedsys"
-
-    def color_theme_default(self):
-        self.master.config(bg="#EEEEEE")
-        self.text_frame.config(bg="#EEEEEE")
-        self.entry_frame.config(bg="#EEEEEE")
-        self.text_box.config(bg="#FFFFFF", fg="#000000")
-        self.entry_field.config(bg="#FFFFFF", fg="#000000", insertbackground="#000000")
-        self.send_button_frame.config(bg="#EEEEEE")
-        self.send_button.config(bg="#FFFFFF", fg="#000000", activebackground="#FFFFFF", activeforeground="#000000")
-        self.sent_label.config(bg="#EEEEEE", fg="#000000")
-
-        self.tl_bg = "#FFFFFF"
-        self.tl_bg2 = "#EEEEEE"
-        self.tl_fg = "#000000"
-
-    # Dark
-    def color_theme_dark(self):
-        self.master.config(bg="#2a2b2d")
-        self.text_frame.config(bg="#2a2b2d")
-        self.text_box.config(bg="#212121", fg="#FFFFFF")
-        self.entry_frame.config(bg="#2a2b2d")
-        self.entry_field.config(bg="#212121", fg="#FFFFFF", insertbackground="#FFFFFF")
-        self.send_button_frame.config(bg="#2a2b2d")
-        self.send_button.config(bg="#212121", fg="#FFFFFF", activebackground="#212121", activeforeground="#FFFFFF")
-        self.sent_label.config(bg="#2a2b2d", fg="#FFFFFF")
-
-        self.tl_bg = "#212121"
-        self.tl_bg2 = "#2a2b2d"
-        self.tl_fg = "#FFFFFF"
-
-    # Grey
-    def color_theme_grey(self):
-        self.master.config(bg="#444444")
-        self.text_frame.config(bg="#444444")
-        self.text_box.config(bg="#4f4f4f", fg="#ffffff")
-        self.entry_frame.config(bg="#444444")
-        self.entry_field.config(bg="#4f4f4f", fg="#ffffff", insertbackground="#ffffff")
-        self.send_button_frame.config(bg="#444444")
-        self.send_button.config(bg="#4f4f4f", fg="#ffffff", activebackground="#4f4f4f", activeforeground="#ffffff")
-        self.sent_label.config(bg="#444444", fg="#ffffff")
-
-        self.tl_bg = "#4f4f4f"
-        self.tl_bg2 = "#444444"
-        self.tl_fg = "#ffffff"
-
-    def color_theme_turquoise(self):
-        self.master.config(bg="#003333")
-        self.text_frame.config(bg="#003333")
-        self.text_box.config(bg="#669999", fg="#FFFFFF")
-        self.entry_frame.config(bg="#003333")
-        self.entry_field.config(bg="#669999", fg="#FFFFFF", insertbackground="#FFFFFF")
-        self.send_button_frame.config(bg="#003333")
-        self.send_button.config(bg="#669999", fg="#FFFFFF", activebackground="#669999", activeforeground="#FFFFFF")
-        self.sent_label.config(bg="#003333", fg="#FFFFFF")
-
-        self.tl_bg = "#669999"
-        self.tl_bg2 = "#003333"
-        self.tl_fg = "#FFFFFF"
-
-        # Blue
-
-    def color_theme_dark_blue(self):
-        self.master.config(bg="#263b54")
-        self.text_frame.config(bg="#263b54")
-        self.text_box.config(bg="#1c2e44", fg="#FFFFFF")
-        self.entry_frame.config(bg="#263b54")
-        self.entry_field.config(bg="#1c2e44", fg="#FFFFFF", insertbackground="#FFFFFF")
-        self.send_button_frame.config(bg="#263b54")
-        self.send_button.config(bg="#1c2e44", fg="#FFFFFF", activebackground="#1c2e44", activeforeground="#FFFFFF")
-        self.sent_label.config(bg="#263b54", fg="#FFFFFF")
-
-        self.tl_bg = "#1c2e44"
-        self.tl_bg2 = "#263b54"
-        self.tl_fg = "#FFFFFF"
-
-    # Torque
-    def color_theme_turquoise(self):
-        self.master.config(bg="#003333")
-        self.text_frame.config(bg="#003333")
-        self.text_box.config(bg="#669999", fg="#FFFFFF")
-        self.entry_frame.config(bg="#003333")
-        self.entry_field.config(bg="#669999", fg="#FFFFFF", insertbackground="#FFFFFF")
-        self.send_button_frame.config(bg="#003333")
-        self.send_button.config(bg="#669999", fg="#FFFFFF", activebackground="#669999", activeforeground="#FFFFFF")
-        self.sent_label.config(bg="#003333", fg="#FFFFFF")
-
-        self.tl_bg = "#669999"
-        self.tl_bg2 = "#003333"
-        self.tl_fg = "#FFFFFF"
-
-    # Hacker
-    def color_theme_hacker(self):
-        self.master.config(bg="#0F0F0F")
-        self.text_frame.config(bg="#0F0F0F")
-        self.entry_frame.config(bg="#0F0F0F")
-        self.text_box.config(bg="#0F0F0F", fg="#33FF33")
-        self.entry_field.config(bg="#0F0F0F", fg="#33FF33", insertbackground="#33FF33")
-        self.send_button_frame.config(bg="#0F0F0F")
-        self.send_button.config(bg="#0F0F0F", fg="#FFFFFF", activebackground="#0F0F0F", activeforeground="#FFFFFF")
-        self.sent_label.config(bg="#0F0F0F", fg="#33FF33")
-
-        self.tl_bg = "#0F0F0F"
-        self.tl_bg2 = "#0F0F0F"
-        self.tl_fg = "#33FF33"
-
-    # Default font and color theme
-    def default_format(self):
-        self.font_change_default()
-        self.color_theme_default()
+    def send(self, _event: object = None) -> None:
+        message = self.entry.get().strip()[:MAX_MESSAGE_LENGTH]
+        if not message:
+            return
+        self.entry.delete(0, tk.END)
+        self.write(f"You: {message}")
+        reply = self.engine.respond(message)
+        sources = "".join(f"\nMore information: {title}, {url}" for title, url in reply.sources)
+        self.write(f"MedBot: {reply.text}{sources}")
+        self.status.config(text=time.strftime("Last message sent %d %B %Y at %I:%M %p"))
 
 
-root = Tk()
+def main() -> None:
+    root = tk.Tk()
+    root.withdraw()
+    try:
+        engine = ChatEngine.load()
+    except ModelError as error:
+        messagebox.showerror("MedBot can't start", str(error))
+        root.destroy()
+        return
+    ChatWindow(root, engine)
+    root.deiconify()
+    root.mainloop()
 
-a = ChatInterface(root)
-root.geometry(window_size)
-root.title("MedBot")
-root.iconbitmap('MedBot.jpg')
-root.mainloop()
 
+if __name__ == "__main__":
+    main()

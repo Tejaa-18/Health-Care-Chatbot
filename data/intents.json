@@ -1,0 +1,713 @@
+{
+  "intents": [
+    {
+      "tag": "greetings",
+      "patterns": [
+        "hello",
+        "hey",
+        "hi",
+        "hi there",
+        "hello there",
+        "hey there",
+        "good day",
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "greetings",
+        "what's up?",
+        "how is it going",
+        "how are you",
+        "how are you doing today",
+        "namaste",
+        "yo",
+        "nice to meet you",
+        "hello bot",
+        "hi medbot"
+      ],
+      "responses": [
+        "Hello! Tell me about a symptom, or ask how to manage or prevent a condition.",
+        "Hi there. What would you like to know about today?"
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "goodbye",
+      "patterns": [
+        "cya",
+        "see you later",
+        "goodbye",
+        "good bye",
+        "have a good day",
+        "bye",
+        "bye bye",
+        "ciao",
+        "see ya",
+        "see you",
+        "talk to you later",
+        "good night",
+        "i have to go now",
+        "that is all for now",
+        "farewell",
+        "take care"
+      ],
+      "responses": [
+        "Goodbye, and take care.",
+        "Take care. Come back any time."
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "thanks",
+      "patterns": [
+        "thanks",
+        "thank you",
+        "thank you so much",
+        "thanks a lot",
+        "that was helpful",
+        "that helps",
+        "much appreciated",
+        "great thanks",
+        "ok thanks",
+        "awesome thank you",
+        "cheers",
+        "you have been very helpful"
+      ],
+      "responses": [
+        "You're welcome. Is there anything else you'd like to ask?",
+        "Glad to help. Let me know if you have another question."
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "age",
+      "patterns": [
+        "how old",
+        "how old are you?",
+        "what is your age",
+        "age?",
+        "when were you born",
+        "when were you created",
+        "what is your date of birth",
+        "tell me your age"
+      ],
+      "responses": [
+        "I'm a computer program, so I don't have an age."
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "name",
+      "patterns": [
+        "what is your name",
+        "what should i call you",
+        "what's your name?",
+        "who are you?",
+        "can you tell me your name",
+        "are you a robot",
+        "are you a real person",
+        "am i talking to a human",
+        "are you a real doctor",
+        "introduce yourself",
+        "are you a bot"
+      ],
+      "responses": [
+        "I'm MedBot, an automated health information assistant. I'm not a doctor or a real person."
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "capabilities",
+      "patterns": [
+        "what can you do",
+        "how can you help me",
+        "help",
+        "help me",
+        "what do you do",
+        "what topics do you know about",
+        "what can i ask you",
+        "how does this work",
+        "what are you for",
+        "what conditions do you cover",
+        "what questions can you answer",
+        "i need some help",
+        "what health problems do you know"
+      ],
+      "responses": [
+        "I share general information about colds, fever, diabetes, depression and asthma: their common symptoms, self-care, prevention, and when to see a doctor.\n\nTry asking \"What are the symptoms of diabetes?\" or \"How do I look after a cold?\"\n\nI can't diagnose conditions or recommend doses."
+      ],
+      "sources": [],
+      "small_talk": true
+    },
+    {
+      "tag": "cold_symptoms",
+      "patterns": [
+        "runny or stuffy nose",
+        "runny nose",
+        "i have a runny nose",
+        "stuffy nose",
+        "blocked nose",
+        "my nose is blocked",
+        "sore throat",
+        "i have a sore throat",
+        "my throat hurts",
+        "cough",
+        "i have a cough",
+        "congestion",
+        "nasal congestion",
+        "sneezing",
+        "i keep sneezing",
+        "sneezing and coughing",
+        "hoarse voice",
+        "slight body aches or a mild headache with a runny nose",
+        "low grade fever with a runny nose",
+        "i think i have a cold",
+        "i got a cold",
+        "i caught a cold",
+        "do i have a cold",
+        "what are the symptoms of a cold",
+        "common cold symptoms",
+        "signs of a common cold",
+        "difference between cold and flu",
+        "i have cough and cold",
+        "generally feeling unwell with a cold",
+        "is this a cold or the flu",
+        "how can i tell if i have a cold",
+        "my nose keeps running",
+        "i have had a cold for three days",
+        "what is a common cold"
+      ],
+      "responses": [
+        "Common cold symptoms usually come on over 2 to 3 days. Flu, allergies and other infections can cause similar ones, so I can't tell you which you have.\n\nA cold typically causes:\n\n- blocked or runny nose, sneezing\n- sore throat, hoarse voice or cough\n- feeling tired and unwell\n\nFlu usually starts within a few hours and leaves you too exhausted to carry on as normal.\n\nSee a doctor if you have a high temperature for more than 3 days, symptoms that get worse or last beyond 10 days, a cough for more than 3 weeks, or a long-term condition or weakened immune system. Get medical help if you feel short of breath."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Common cold",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        }
+      ]
+    },
+    {
+      "tag": "fever_symptoms",
+      "patterns": [
+        "fever",
+        "i have a fever",
+        "i got fever",
+        "i am running a fever",
+        "i have a high temperature",
+        "high temperature",
+        "my temperature is 38",
+        "my temperature is 101",
+        "my body is hot",
+        "i feel hot and cold",
+        "sweating",
+        "chills and shivering",
+        "i am shivering",
+        "i have chills",
+        "fever with headache",
+        "i have a fever and a headache",
+        "headache",
+        "i have a headache",
+        "my head hurts",
+        "muscle aches",
+        "my muscles are aching",
+        "body ache",
+        "loss of appetite",
+        "dehydration",
+        "general weakness",
+        "i have fever and body pain",
+        "fever and cough",
+        "i have a fever and cough",
+        "what are the symptoms of a fever",
+        "fever symptoms",
+        "signs of fever",
+        "what temperature is a fever",
+        "do i have a fever",
+        "i have had a fever for two days",
+        "my fever started yesterday",
+        "my temperature is very high",
+        "i feel feverish",
+        "is this a fever"
+      ],
+      "responses": [
+        "Feeling hot, shivery, sweaty or achy can go with a fever, which usually means a temperature of 38°C (100.4°F) or above. It is often the body fighting an infection such as a cold or flu, but there are many possible causes.\n\nIn areas with dengue, see a doctor for a fever with severe headache, pain behind the eyes, joint pain, nausea or a rash.\n\nGet medical advice if the fever isn't improving or is getting worse. Get emergency help for a stiff neck, confusion, trouble breathing, a seizure, or a rash that doesn't fade when pressed. A baby under 3 months with a temperature of 38°C or more needs urgent medical advice."
+      ],
+      "sources": [
+        {
+          "title": "NHS: High temperature in adults",
+          "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+        },
+        {
+          "title": "NHS: High temperature in children",
+          "url": "https://www.nhs.uk/symptoms/fever-in-children/"
+        },
+        {
+          "title": "WHO: Dengue",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+        }
+      ]
+    },
+    {
+      "tag": "diabetes_symptoms",
+      "patterns": [
+        "increased hunger",
+        "increased thirst",
+        "i am always thirsty",
+        "very thirsty all the time",
+        "i feel thirsty all day",
+        "frequent urination",
+        "i urinate a lot",
+        "i pee a lot",
+        "i need to pee all the time",
+        "i keep going to the toilet at night to pee",
+        "weight loss",
+        "unexplained weight loss",
+        "i am losing weight without trying",
+        "blurry vision",
+        "blurred vision",
+        "my vision is blurry",
+        "extreme fatigue with thirst",
+        "high blood sugar",
+        "my blood sugar is high",
+        "my sugar level is high",
+        "what are the symptoms of diabetes",
+        "diabetes symptoms",
+        "signs of diabetes",
+        "do i have diabetes",
+        "how do i know if i have diabetes",
+        "i think i have diabetes",
+        "what is diabetes",
+        "i have diabetes",
+        "thirsty and tired",
+        "i drink water all the time but stay thirsty",
+        "i lost weight for no reason",
+        "could i have diabetes",
+        "is it diabetes",
+        "diabetic symptoms",
+        "my eyes are blurry"
+      ],
+      "responses": [
+        "Diabetes raises the level of sugar in your blood. Its symptoms can have other causes too, so only a blood glucose test can confirm it.\n\nCommon symptoms include:\n\n- feeling very thirsty\n- passing urine more often than usual\n- blurred vision\n- feeling tired\n- losing weight without trying\n\nType 2 symptoms can be mild and go unnoticed for years. Please book a blood sugar test with a doctor.\n\nGet emergency help for thirst or frequent urination along with vomiting, sleepiness, confusion, deep breathing or fruity-smelling breath."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Diabetes",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+        },
+        {
+          "title": "NHS: Diabetic ketoacidosis",
+          "url": "https://www.nhs.uk/conditions/diabetic-ketoacidosis/"
+        }
+      ]
+    },
+    {
+      "tag": "depression_symptoms",
+      "patterns": [
+        "hopeless outlook",
+        "i feel hopeless",
+        "lost interest",
+        "i have lost interest in everything",
+        "i do not enjoy anything anymore",
+        "increased fatigue and low mood",
+        "sleep problem",
+        "i can not sleep because i feel low",
+        "anxiety",
+        "i feel anxious",
+        "change in weight and mood",
+        "i feel sad all the time",
+        "i am sad",
+        "i feel down",
+        "i feel empty",
+        "i feel worthless",
+        "i feel lonely",
+        "i am depressed",
+        "i feel depressed",
+        "i think i have depression",
+        "do i have depression",
+        "what are the symptoms of depression",
+        "depression symptoms",
+        "signs of depression",
+        "what is depression",
+        "i cry a lot",
+        "low mood",
+        "i have no motivation",
+        "could i have depression",
+        "is it depression",
+        "everything feels pointless",
+        "i feel very low"
+      ],
+      "responses": [
+        "Depression is common and treatable. Everyone feels low at times, and only a health professional can assess whether it's depression. If this is about you, I'm sorry you're having a hard time.\n\nSymptoms that last most of the day, nearly every day, for at least two weeks may include:\n\n- feeling sad, irritable or empty\n- losing interest in things you enjoy\n- poor concentration, guilt or hopelessness\n- changes in sleep, appetite or energy\n\nTalking to a doctor, a counsellor or someone you trust is a good first step. In India you can call Tele-MANAS on 14416, free, at any time.\n\nIf you ever think about harming yourself, call 14416, or 112 if you are in immediate danger."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Depression",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+        }
+      ]
+    },
+    {
+      "tag": "asthma_symptoms",
+      "patterns": [
+        "coughing at night",
+        "wheezing",
+        "i am wheezing",
+        "my chest whistles when i breathe",
+        "shortness of breath",
+        "short of breath",
+        "i get short of breath when i run",
+        "i get breathless",
+        "breathless after exercise",
+        "difficulty talking because of breathlessness",
+        "i cough when i exercise",
+        "coughing and wheezing",
+        "dust makes me wheeze",
+        "what are the symptoms of asthma",
+        "asthma symptoms",
+        "signs of asthma",
+        "do i have asthma",
+        "i think i have asthma",
+        "i have asthma",
+        "what is asthma",
+        "breathing gets worse in cold air",
+        "could i have asthma",
+        "is it asthma",
+        "is this asthma",
+        "i get out of breath on the stairs",
+        "breathless when walking"
+      ],
+      "responses": [
+        "Wheezing, coughing and breathlessness can be symptoms of asthma, but infections, heart problems and other conditions cause them too. A doctor can check with a simple breathing test.\n\nAsthma symptoms often:\n\n- come and go\n- get worse at night, early in the morning or with exercise\n- are set off by dust, smoke, pollen, cold air or animals\n\nCall 112 now if you are struggling to breathe, can't speak in full sentences, have blue or grey lips, or a reliever inhaler isn't helping."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Asthma",
+          "url": "https://www.nhs.uk/conditions/asthma/"
+        },
+        {
+          "title": "WHO: Asthma",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+        }
+      ]
+    },
+    {
+      "tag": "cold_care",
+      "patterns": [
+        "what medicines can i buy to help me with my a cold?",
+        "tell me some prevention method from a cold",
+        "what should i eat or drink if i am suffering from a cold?",
+        "how can i prevent a cold",
+        "how do i treat a cold",
+        "how to treat a cold at home",
+        "what is the treatment for a cold",
+        "home remedies for a cold",
+        "how do i look after myself with a cold",
+        "how do i manage a cold",
+        "what medicine should i take for a cold",
+        "a cold prevention",
+        "a cold treatment",
+        "what food is good for a cold",
+        "how to get rid of a cold",
+        "tips to avoid a cold",
+        "how can i keep from getting a cold or the flu?",
+        "how do i look after a cold",
+        "what helps a sore throat",
+        "what helps a cough",
+        "what helps a blocked nose",
+        "remedy for runny nose",
+        "common cold treatment",
+        "how do i stop spreading my cold",
+        "how to recover from a cold faster"
+      ],
+      "responses": [
+        "Most colds get better at home without antibiotics, which don't work on viruses.\n\nTo feel better:\n\n- rest and drink plenty of fluids\n- adults can gargle with warm salt water for a sore throat\n- ask a pharmacist about paracetamol or a decongestant, especially if you're pregnant, take other medicines or have a health condition\n\nMany cold remedies already contain paracetamol, so check labels to avoid taking it twice. Don't give aspirin to children under 16.\n\nTo avoid catching or spreading a cold:\n\n- wash your hands often with soap\n- use tissues and bin them quickly\n- avoid touching your eyes and nose, or sharing cups and towels\n\nSee a doctor if symptoms get worse or last more than 10 days."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Common cold",
+          "url": "https://www.nhs.uk/conditions/common-cold/"
+        }
+      ]
+    },
+    {
+      "tag": "fever_care",
+      "patterns": [
+        "what medicines can i buy to help me with my a fever?",
+        "tell me some prevention method from a fever",
+        "what should i eat or drink if i am suffering from a fever?",
+        "how can i prevent a fever",
+        "how do i treat a fever",
+        "how to treat a fever at home",
+        "what is the treatment for a fever",
+        "home remedies for a fever",
+        "how do i look after myself with a fever",
+        "how do i manage a fever",
+        "what medicine should i take for a fever",
+        "a fever prevention",
+        "a fever treatment",
+        "what food is good for a fever",
+        "how to get rid of a fever",
+        "tips to avoid a fever",
+        "how can i keep from getting a fever?",
+        "how to reduce fever",
+        "how do i bring my temperature down",
+        "how to lower a high temperature",
+        "what should i do when i have a fever",
+        "what helps a headache",
+        "how to treat body ache"
+      ],
+      "responses": [
+        "Most fevers settle on their own.\n\nWhat helps:\n\n- rest, and drink plenty of water\n- stay home and away from others until your temperature is normal\n- paracetamol can ease discomfort; follow the label, or ask a pharmacist\n\nIf dengue is possible where you live, avoid ibuprofen and aspirin until a doctor has ruled it out, because they can increase bleeding. Never give aspirin to children under 16.\n\nTo lower your risk of infection, wash your hands often and avoid mosquito bites.\n\nSee a doctor if the fever isn't improving or is getting worse. A baby under 3 months with a temperature of 38°C or more needs urgent medical advice."
+      ],
+      "sources": [
+        {
+          "title": "NHS: High temperature in adults",
+          "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+        },
+        {
+          "title": "NHS: High temperature in children",
+          "url": "https://www.nhs.uk/symptoms/fever-in-children/"
+        },
+        {
+          "title": "WHO: Dengue",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+        }
+      ]
+    },
+    {
+      "tag": "diabetes_care",
+      "patterns": [
+        "what medicines can i buy to help me with my diabetes?",
+        "tell me some prevention method from diabetes",
+        "what should i eat or drink if i am suffering from diabetes?",
+        "how can i prevent diabetes",
+        "how do i treat diabetes",
+        "how to treat diabetes at home",
+        "what is the treatment for diabetes",
+        "home remedies for diabetes",
+        "how do i look after myself with diabetes",
+        "how do i manage diabetes",
+        "what medicine should i take for diabetes",
+        "diabetes prevention",
+        "diabetes treatment",
+        "what food is good for diabetes",
+        "how to get rid of diabetes",
+        "tips to avoid diabetes",
+        "how can i keep from getting diabetes?",
+        "how to lower blood sugar",
+        "how do i control my blood sugar",
+        "how to control sugar level",
+        "what diet is best for a diabetic",
+        "how much exercise to prevent type 2 diabetes",
+        "how to bring blood sugar down naturally",
+        "lower my sugar level"
+      ],
+      "responses": [
+        "Healthy habits can prevent or delay type 2 diabetes, and they help people who already have it. Type 1 diabetes can't currently be prevented.\n\nWhat helps:\n\n- at least 150 minutes of moderate activity a week\n- a healthy diet that limits sugar and saturated fat\n- a healthy weight, and not smoking\n- regular check-ups and blood sugar tests\n\nDiabetes medicines, including insulin, must be prescribed and adjusted by a doctor. Don't start, stop or change them yourself. Speak to your doctor before a big change in diet or exercise if you take them."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Diabetes",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes"
+        }
+      ]
+    },
+    {
+      "tag": "depression_care",
+      "patterns": [
+        "what medicines can i buy to help me with my depression?",
+        "tell me some prevention method from depression",
+        "what should i eat or drink if i am suffering from depression?",
+        "how can i prevent depression",
+        "how do i treat depression",
+        "how to treat depression at home",
+        "what is the treatment for depression",
+        "home remedies for depression",
+        "how do i look after myself with depression",
+        "how do i manage depression",
+        "what medicine should i take for depression",
+        "depression prevention",
+        "depression treatment",
+        "what food is good for depression",
+        "how to get rid of depression",
+        "tips to avoid depression",
+        "how can i keep from getting depression?",
+        "how to feel less sad",
+        "how do i cope with depression",
+        "how can i improve my mood",
+        "does exercise help depression",
+        "how to deal with anxiety",
+        "how to sleep better when i feel low",
+        "what can i do about low mood",
+        "can exercise improve my mood"
+      ],
+      "responses": [
+        "Depression is treatable, and talking therapies are usually the first treatment. If medicine is needed, a doctor has to prescribe it. Never stop or change it on your own.\n\nThings that can help alongside professional care:\n\n- stay in touch with friends and family\n- be active, even if it's just a short walk\n- keep regular meals and sleep times\n- keep doing things you used to enjoy\n- cut down on alcohol and avoid drugs\n\nIn India, Tele-MANAS offers free support at any time on 14416. If you might harm yourself, call 112 now."
+      ],
+      "sources": [
+        {
+          "title": "WHO: Depression",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/depression"
+        }
+      ]
+    },
+    {
+      "tag": "asthma_care",
+      "patterns": [
+        "what medicines can i buy to help me with my asthma?",
+        "tell me some prevention method from asthma",
+        "what should i eat or drink if i am suffering from asthma?",
+        "how can i prevent asthma",
+        "how do i treat asthma",
+        "how to treat asthma at home",
+        "what is the treatment for asthma",
+        "home remedies for asthma",
+        "how do i look after myself with asthma",
+        "how do i manage asthma",
+        "what medicine should i take for asthma",
+        "asthma prevention",
+        "asthma treatment",
+        "what food is good for asthma",
+        "how to get rid of asthma",
+        "tips to avoid asthma",
+        "how can i keep from getting asthma?",
+        "how do i prevent an asthma attack",
+        "how to avoid asthma triggers",
+        "how do i use an inhaler",
+        "what triggers asthma",
+        "how to stop wheezing",
+        "can i exercise with asthma"
+      ],
+      "responses": [
+        "Asthma can't be cured, but the right treatment controls it well for most people. Inhalers are the main treatment and need to be prescribed.\n\nWhat helps:\n\n- keep your inhaler with you and use it as prescribed\n- ask your doctor for a written asthma action plan\n- avoid your triggers, such as smoke, dust, pollen or animals\n- don't smoke, and ask about the flu vaccine\n- check with a pharmacist before taking aspirin or ibuprofen, which can set off asthma in some people\n\nCall 112 if an attack is getting worse, your reliever inhaler isn't helping, or you don't have one."
+      ],
+      "sources": [
+        {
+          "title": "NHS: Asthma",
+          "url": "https://www.nhs.uk/conditions/asthma/"
+        },
+        {
+          "title": "WHO: Asthma",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/asthma"
+        }
+      ]
+    },
+    {
+      "tag": "consultation",
+      "patterns": [
+        "who should i contact for consultation?",
+        "is there any doctor available?",
+        "can you give me some suggestions for doctor consultations?",
+        "can you set up a meeting with a doctor for consultation?",
+        "consultation",
+        "i want to see a doctor",
+        "i need a doctor",
+        "book a doctor appointment",
+        "find a doctor",
+        "how do i talk to a doctor online",
+        "online doctor",
+        "connect me to a doctor",
+        "where can i get medical advice",
+        "doctor near me",
+        "should i see a doctor",
+        "telemedicine",
+        "i want to speak with a doctor",
+        "talk to a doctor",
+        "i would like a consultation"
+      ],
+      "responses": [
+        "I can't book appointments, but here are places to start in India:\n\n- eSanjeevani, the government's free telemedicine service\n- Tata 1mg, a paid private service\n- your local clinic, hospital or family doctor\n\nMedBot isn't affiliated with any of these. For an emergency, call 112 instead."
+      ],
+      "sources": [
+        {
+          "title": "eSanjeevani (Government of India)",
+          "url": "https://esanjeevani.mohfw.gov.in/"
+        },
+        {
+          "title": "Tata 1mg doctor consultation",
+          "url": "https://www.1mg.com/online-doctor-consultation"
+        }
+      ]
+    },
+    {
+      "tag": "medication_safety",
+      "patterns": [
+        "how many tablets can i take",
+        "how much paracetamol can i take",
+        "what dose should i take",
+        "what is the dosage of ibuprofen",
+        "how many mg of ibuprofen",
+        "can i take ibuprofen and paracetamol together",
+        "can i take two medicines together",
+        "is this medicine safe in pregnancy",
+        "can i take antibiotics",
+        "should i stop taking my medicine",
+        "side effects of this medicine",
+        "i missed a dose of my medicine",
+        "can i double my dose",
+        "is paracetamol safe for children",
+        "can you prescribe me something",
+        "how much insulin should i take",
+        "i need a prescription"
+      ],
+      "responses": [
+        "I can't advise on doses, combinations or whether a medicine is safe for you. That depends on your age, weight, health and other medicines.\n\nFollow the label or your prescription, and ask a pharmacist or doctor. If someone may have taken too much, call 112 straight away."
+      ],
+      "sources": []
+    },
+    {
+      "tag": "out_of_scope",
+      "patterns": [
+        "what is the weather today",
+        "tell me a joke",
+        "who won the cricket match",
+        "what is the capital of france",
+        "play some music",
+        "write me an essay",
+        "how do i fix my car",
+        "what time is it",
+        "book a flight",
+        "recommend a movie",
+        "what is the stock price",
+        "how do i cook rice",
+        "who is the prime minister",
+        "solve this maths problem",
+        "write some code",
+        "what is the meaning of life",
+        "i have a rash on my skin",
+        "my tooth hurts",
+        "i broke my leg",
+        "i have back pain",
+        "my knee hurts",
+        "i have a stomach ache",
+        "i have an ear infection",
+        "am i pregnant",
+        "i have acne",
+        "my eye is red",
+        "i have high blood pressure",
+        "is this cancer",
+        "i have a kidney stone",
+        "i am constipated",
+        "i have diarrhoea",
+        "how can i lose weight fast",
+        "give me a weight loss plan",
+        "how do i gain muscle",
+        "symptoms of malaria",
+        "symptoms of covid",
+        "symptoms of cancer",
+        "how to prevent cancer",
+        "how to treat a burn",
+        "my shoulder hurts",
+        "my neck hurts"
+      ],
+      "responses": [
+        "That's outside what I can help with. I only cover colds, fever, diabetes, depression and asthma.\n\nIf it's a health problem that worries you, please speak to a doctor. Ask me \"how do I find a doctor\" for places to start."
+      ],
+      "sources": []
+    }
+  ]
+}
