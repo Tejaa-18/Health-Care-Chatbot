@@ -20,6 +20,7 @@ from medbot.safety import EMERGENCY_NUMBER, EMERGENCY_TEXT
 
 MAX_SIDE = 1400
 MIN_SIDE = 200
+MAX_PIXELS = 25_000_000
 MAX_RESULTS = 3
 MIN_SCORE = 3
 
@@ -121,12 +122,20 @@ def prepare(data: bytes) -> Photo:
     """Check and clean an uploaded photo."""
     try:
         with Image.open(io.BytesIO(data)) as opened:
+            small = min(opened.size) < MIN_SIDE
+            # Decode big JPEGs at a lower resolution, so a phone photo can't exhaust the memory.
+            opened.draft("RGB", (MAX_SIDE, MAX_SIDE))
+            if opened.width * opened.height > MAX_PIXELS:
+                raise PhotoError("That photo is too large. Try a JPG, or a smaller copy.")
+            opened.thumbnail((MAX_SIDE, MAX_SIDE))
             image = ImageOps.exif_transpose(opened).convert("RGB")
+    except PhotoError:
+        raise
     except (UnidentifiedImageError, Image.DecompressionBombError, OSError, ValueError) as error:
         raise PhotoError("That file isn't a photo I can open. Try a JPG or PNG.") from error
 
     tips = []
-    if min(image.size) < MIN_SIDE:
+    if small:
         tips.append("The photo is very small. Move closer, or use the full-size original.")
     brightness = ImageStat.Stat(image.convert("L")).mean[0]
     if brightness < 50:
@@ -134,7 +143,6 @@ def prepare(data: bytes) -> Photo:
     elif brightness > 235:
         tips.append("The photo is very bright. Try again without the flash.")
 
-    image.thumbnail((MAX_SIDE, MAX_SIDE))
     clean = io.BytesIO()
     image.info.clear()
     image.save(clean, "JPEG", quality=88)

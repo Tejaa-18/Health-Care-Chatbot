@@ -3,7 +3,7 @@
 import json
 import random
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -14,7 +14,7 @@ from medbot.library import Library, describe, requested_section
 from medbot.paths import INTENTS_PATH, MODEL_DIR
 from medbot.text import normalize, tokenize, topic_tokens, vectorize
 
-MODEL_FILE = "medbot.keras"
+MODEL_FILE = "medbot.npz"
 METADATA_FILE = "metadata.json"
 
 MIN_CONFIDENCE = 0.4
@@ -97,6 +97,24 @@ def _pattern_words(intents: list[dict]) -> frozenset[str]:
     )
 
 
+def build_network(weights: Mapping[str, np.ndarray]) -> Callable[[np.ndarray], np.ndarray]:
+    """Return the trained network as a function.
+
+    It is only two layers, so NumPy runs it. Loading TensorFlow for this takes over 500 MB,
+    more than free hosts allow.
+    """
+    hidden_weights, hidden_bias = weights["hidden_weights"], weights["hidden_bias"]
+    output_weights, output_bias = weights["output_weights"], weights["output_bias"]
+
+    def predict(batch: np.ndarray) -> np.ndarray:
+        hidden = np.maximum(batch @ hidden_weights + hidden_bias, 0)  # ReLU
+        scores = hidden @ output_weights + output_bias
+        scores = np.exp(scores - scores.max(axis=1, keepdims=True))  # Softmax
+        return scores / scores.sum(axis=1, keepdims=True)
+
+    return predict
+
+
 class ChatEngine:
     """Turns a message into a Reply."""
 
@@ -134,17 +152,13 @@ class ChatEngine:
         if not model_path.exists() or not metadata_path.exists():
             raise ModelError(f"No model in {model_dir}. Train one with: python -m medbot.train")
 
-        from tensorflow import keras  # Slow to import, so only when needed.
-
         metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-        model = keras.models.load_model(model_path, compile=False)
+        with np.load(model_path) as weights:
+            predict = build_network(weights)
+            actual = (len(weights["hidden_weights"]), len(weights["output_bias"]))
         expected = (len(metadata["vocabulary"]), len(metadata["classes"]))
-        actual = (model.input_shape[-1], model.output_shape[-1])
         if actual != expected:
             raise ModelError(f"Model shape {actual} doesn't match metadata {expected}. Retrain it.")
-
-        def predict(batch: np.ndarray) -> np.ndarray:
-            return np.asarray(model(batch, training=False))
 
         return cls(
             predict,

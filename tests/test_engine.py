@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -11,9 +13,9 @@ from medbot.engine import (
     load_intents,
     plain_text,
 )
-from medbot.paths import MODEL_DIR
+from medbot.paths import MODEL_DIR, ROOT
 from medbot.text import tokenize, vectorize
-from medbot.train import build_dataset, evaluate, patterns_digest, save
+from medbot.train import build_dataset, evaluate, fit, patterns_digest, save
 
 INTENTS = load_intents()
 
@@ -144,12 +146,28 @@ def test_dataset_shape():
     assert np.all(labels.sum(axis=1) == 1)
 
 
-def test_failed_save_keeps_the_old_model(tmp_path):
-    class BrokenModel:
-        def save(self, path):
-            raise OSError("disk full")
+def test_failed_save_keeps_the_old_model(tmp_path, monkeypatch):
+    def full_disk(*args, **kwargs):
+        raise OSError("disk full")
 
+    monkeypatch.setattr(np, "savez", full_disk)
     (tmp_path / METADATA_FILE).write_text("old")
     with pytest.raises(OSError):
-        save(BrokenModel(), {}, tmp_path)
+        save({}, {}, tmp_path)
     assert (tmp_path / METADATA_FILE).read_text() == "old"
+
+
+def test_apps_run_without_tensorflow():
+    """TensorFlow needs more memory than the free hosts give."""
+    code = (
+        "import sys; sys.modules['tensorflow'] = None; from medbot import ChatEngine; "
+        "assert ChatEngine.load().respond('I have a runny nose').intent == 'cold_symptoms'"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT)
+
+
+def test_trained_model_can_be_saved_and_loaded(tmp_path):
+    features, labels, vocabulary, classes = build_dataset(INTENTS)
+    weights = fit(features, labels, epochs=20)
+    save(weights, {"vocabulary": vocabulary, "classes": classes}, tmp_path)
+    assert ChatEngine.load(tmp_path).respond("I have a runny nose").intent == "cold_symptoms"

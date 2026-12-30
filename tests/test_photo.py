@@ -89,6 +89,13 @@ def test_photo_loses_its_location_and_is_resized():
         assert not image.getexif() and max(image.size) == photo.MAX_SIDE
 
 
+def test_huge_photos_are_refused():
+    data = io.BytesIO()
+    Image.new("1", (6000, 6000)).save(data, "PNG")
+    with pytest.raises(photo.PhotoError, match="too large"):
+        photo.prepare(data.getvalue())
+
+
 def test_tips_for_poor_photos():
     assert not photo.prepare(picture()).tips
     assert "dark" in photo.prepare(picture(color=(5, 5, 5))).tips[0]

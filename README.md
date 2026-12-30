@@ -28,6 +28,14 @@ python -m medbot.cli           # terminal
 
 ## Deploy it
 
+### Render (free)
+
+The live app is at [medbot-yenx.onrender.com](https://medbot-yenx.onrender.com). Render redeploys it from `main` after each change.
+
+To set up another copy, sign in at [render.com](https://render.com), choose **New > Web Service**, and pick this repository. Render finds the `Dockerfile`. Choose the **Free** plan and set the health check path to `/_stcore/health`. There are no secrets to set.
+
+A free Render app sleeps after 15 minutes without visitors, and the next visit takes about a minute to load.
+
 ### Streamlit Community Cloud (free)
 
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
@@ -43,14 +51,14 @@ docker build -t medbot .
 docker run -p 8501:8501 medbot
 ```
 
-The container listens on `$PORT` (8501 by default) and has a health check at `/_stcore/health`, so it also runs on hosts such as Render or Google Cloud Run. Allow about 1 GB of memory for TensorFlow.
+The container listens on `$PORT` (8501 by default) and has a health check at `/_stcore/health`, so it also runs on hosts such as Google Cloud Run. It fits in 512 MB of memory.
 
 ## How it works
 
 1. **Safety rules run first** (`medbot/safety.py`). Messages that suggest self-harm or an emergency get urgent advice before anything else. The rules prefer a false alarm to a miss.
 2. **Questions about doses or combining medicines** always get the same answer: ask a pharmacist or doctor.
 3. **The library looks for a condition by name** (`medbot/library.py`), including everyday names such as "piles" and "loose motions".
-4. **A small Keras network handles the rest** (`medbot/engine.py`): greetings, finding a doctor, and symptoms of a few common illnesses described in the user's own words.
+4. **A small neural network handles the rest** (`medbot/engine.py`): greetings, finding a doctor, and symptoms of a few common illnesses described in the user's own words.
 5. **If nothing fits, it says so**, and suggests conditions with similar names.
 
 Nothing is generated. Every answer is written in advance or quoted from the library.
@@ -108,6 +116,8 @@ pip install -r requirements-dev.txt
 python -m medbot.train         # takes under a minute on a CPU
 pytest
 ```
+
+TensorFlow is only needed for training. The app runs the trained network with NumPy.
 
 Commit `models/` along with the intents, because a test fails if they don't match. Health claims need a source, and evaluation phrases must not be copied into the training data. Tests check both.
 

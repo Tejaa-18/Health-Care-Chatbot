@@ -46,6 +46,13 @@ def ask(message: str) -> None:
     add_exchange(message, load_engine().respond(message))
 
 
+def send_message() -> None:
+    # A callback, because loading the chat history can restart the page before it is drawn.
+    message = (st.session_state.message or "").strip()
+    if message:
+        ask(message)
+
+
 def start_chat() -> None:
     st.session_state.chat = history.new_chat()
     st.session_state.view = CHAT
@@ -104,9 +111,12 @@ def render_reply(reply: Reply) -> None:
 
 
 def render_chat() -> None:
-    message = st.chat_input("Ask about any condition or symptom", max_chars=MAX_MESSAGE_LENGTH)
-    if message and message.strip():
-        ask(message.strip())
+    st.chat_input(
+        "Ask about any condition or symptom",
+        max_chars=MAX_MESSAGE_LENGTH,
+        key="message",
+        on_submit=send_message,
+    )
 
     messages = st.session_state.chat["messages"]
     if not messages:
