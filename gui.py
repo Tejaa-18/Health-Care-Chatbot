@@ -1,11 +1,11 @@
-"""MedBot desktop app: ``python gui.py``."""
+"""Medical Bot desktop app: ``python gui.py``."""
 
 import time
 import tkinter as tk
 from tkinter import messagebox
 
 from medbot import ChatEngine, __version__
-from medbot.engine import MAX_MESSAGE_LENGTH, ModelError
+from medbot.engine import MAX_MESSAGE_LENGTH, ModelError, plain_text
 
 FONTS = {
     "Default": ("Verdana", 10),
@@ -25,8 +25,8 @@ THEMES = {
 }
 
 WELCOME = (
-    "Hello! Ask me about colds, fever, diabetes, depression or asthma. I give general "
-    "information, not medical advice. In an emergency, call 112."
+    "Hello! Ask me about any health condition, such as typhoid, diabetes or ringworm. I give "
+    "general information, not medical advice. In an emergency, call 112."
 )
 
 
@@ -34,7 +34,7 @@ class ChatWindow:
     def __init__(self, root: tk.Tk, engine: ChatEngine) -> None:
         self.root = root
         self.engine = engine
-        root.title("MedBot")
+        root.title("Medical Bot")
         root.geometry("560x620")
         root.minsize(380, 360)
         self._build_menu()
@@ -94,13 +94,13 @@ class ChatWindow:
         menu.add_cascade(label="Options", menu=options)
 
         help_menu = tk.Menu(menu, tearoff=0)
-        help_menu.add_command(label="About MedBot", command=self.show_about)
+        help_menu.add_command(label="About Medical Bot", command=self.show_about)
         menu.add_cascade(label="Help", menu=help_menu)
 
     def show_about(self) -> None:
         messagebox.showinfo(
-            "About MedBot",
-            f"MedBot {__version__}\n\n"
+            "About Medical Bot",
+            f"Medical Bot {__version__}\n\n"
             "General health information, not medical advice.\n\n"
             "Created by Samarth Kumar Pal, Rakesh Kumar, Amber Kakkar and Akash Upadhyay.",
         )
@@ -129,7 +129,7 @@ class ChatWindow:
         self.chat.delete("1.0", tk.END)
         self.chat.config(state=tk.DISABLED)
         self.status.config(text="No messages sent")
-        self.write(f"MedBot: {WELCOME}")
+        self.write(f"Medical Bot: {WELCOME}")
 
     def send(self, _event: object = None) -> None:
         message = self.entry.get().strip()[:MAX_MESSAGE_LENGTH]
@@ -139,7 +139,7 @@ class ChatWindow:
         self.write(f"You: {message}")
         reply = self.engine.respond(message)
         sources = "".join(f"\nMore information: {title}, {url}" for title, url in reply.sources)
-        self.write(f"MedBot: {reply.text}{sources}")
+        self.write(f"Medical Bot: {plain_text(reply)}{sources}")
         self.status.config(text=time.strftime("Last message sent %d %B %Y at %I:%M %p"))
 
 
@@ -149,7 +149,7 @@ def main() -> None:
     try:
         engine = ChatEngine.load()
     except ModelError as error:
-        messagebox.showerror("MedBot can't start", str(error))
+        messagebox.showerror("Medical Bot can't start", str(error))
         root.destroy()
         return
     ChatWindow(root, engine)

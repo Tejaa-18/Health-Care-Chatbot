@@ -115,7 +115,7 @@
         "are you a bot"
       ],
       "responses": [
-        "I'm MedBot, an automated health information assistant. I'm not a doctor or a real person."
+        "I'm Medical Bot, an automated health information assistant. I'm not a doctor or a real person."
       ],
       "sources": [],
       "small_talk": true
@@ -138,7 +138,7 @@
         "what health problems do you know"
       ],
       "responses": [
-        "I share general information about colds, fever, diabetes, depression and asthma: their common symptoms, self-care, prevention, and when to see a doctor.\n\nTry asking \"What are the symptoms of diabetes?\" or \"How do I look after a cold?\"\n\nI can't diagnose conditions or recommend doses."
+        "I share general information about thousands of health conditions: what they are, their symptoms, treatment, prevention, and when to see a doctor.\n\nTry asking \"What are the symptoms of typhoid?\" or \"How do I treat ringworm?\" In the web app, you can also use the photo check for a skin or eye problem.\n\nI can't diagnose conditions or recommend doses."
       ],
       "sources": [],
       "small_talk": true
@@ -620,7 +620,7 @@
         "i would like a consultation"
       ],
       "responses": [
-        "I can't book appointments, but here are places to start in India:\n\n- eSanjeevani, the government's free telemedicine service\n- Tata 1mg, a paid private service\n- your local clinic, hospital or family doctor\n\nMedBot isn't affiliated with any of these. For an emergency, call 112 instead."
+        "I can't book appointments, but here are places to start in India:\n\n- eSanjeevani, the government's free telemedicine service\n- Tata 1mg, a paid private service\n- your local clinic, hospital or family doctor\n\nMedical Bot isn't affiliated with any of these. For an emergency, call 112 instead."
       ],
       "sources": [
         {
@@ -705,7 +705,7 @@
         "my neck hurts"
       ],
       "responses": [
-        "That's outside what I can help with. I only cover colds, fever, diabetes, depression and asthma.\n\nIf it's a health problem that worries you, please speak to a doctor. Ask me \"how do I find a doctor\" for places to start."
+        "That's outside what I can help with. I only answer questions about health conditions.\n\nIf it's a health problem that worries you, please speak to a doctor. Ask me \"how do I find a doctor\" for places to start."
       ],
       "sources": []
     }
