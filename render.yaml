@@ -1,7 +1,0 @@
-services:
-  - type: web
-    name: medbot
-    runtime: docker
-    plan: free
-    dockerfilePath: ./Dockerfile
-    healthCheckPath: /_stcore/health
