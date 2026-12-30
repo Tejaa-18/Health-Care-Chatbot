@@ -24,6 +24,15 @@ python -m medbot.cli           # terminal
 
 ## Deploy it
 
+### Render
+
+1. Push this repository to GitHub or fork it into your GitHub account.
+2. In Render, choose **New > Blueprint** and select this repository.
+3. Render will detect `render.yaml` and deploy the Dockerized Streamlit app.
+4. Open the generated `*.onrender.com` URL; it is the public chat site.
+
+The app requires no secrets. Render must allocate at least 1 GB of memory, and the free tier may be unavailable in some regions or accounts.
+
 ### Streamlit Community Cloud (free)
 
 1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
