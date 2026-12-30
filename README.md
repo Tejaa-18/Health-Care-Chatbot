@@ -1,90 +1,99 @@
-# Health-Care-Chatbot
+# MedBot
 
-<img src="https://www.scnsoft.com/blog-pictures/healthcare/how-chatbots-and-ai-are-changing-the-healthcare-industry_1.png" alt="Healthcare AI" width="100%" />
+[![CI](https://github.com/Tejaa-18/Health-Care-Chatbot/actions/workflows/ci.yml/badge.svg)](https://github.com/Tejaa-18/Health-Care-Chatbot/actions/workflows/ci.yml)
 
-## Overview
+A chatbot that gives general, sourced information about colds, fever, diabetes, depression and asthma. It runs on the web, on the desktop and in the terminal.
 
-MedBot is an intelligent healthcare chatbot designed to provide immediate assistance for common medical inquiries. Using Natural Language Processing (NLP) with NLTK and deep learning classification via TensorFlow/Keras, MedBot can recognize user intent and provide relevant responses.
+> **MedBot is not a medical device and doesn't diagnose.** Its content is based on NHS and WHO pages but has not been reviewed by a clinician. In an emergency in India, call **112**. For mental health support, call Tele-MANAS on **14416**.
 
-## Features
+![The MedBot web app answering a question about cold symptoms](docs/screenshot.png)
 
-- **Symptom Detection**: Identifies potential health issues including:
-  - Common Cold
-  - Fever
-  - Diabetes
-  - Depression
-  - Asthma
+## Run it
 
-- **24/7 Availability**: Instant responses without waiting times
-
-- **Prevention Guidance**: Offers evidence-based prevention tips and lifestyle recommendations
-
-- **Symptom-Specific Responses**: Tailored advice based on detected symptoms
-
-## Technology Stack
-
-| Component | Technology |
-|-----------|------------|
-| NLP Engine | NLTK (Natural Language Toolkit) |
-| ML Framework | TensorFlow/Keras |
-| GUI Framework | Tkinter (Desktop) / Streamlit (Web) |
-| Model Format | SavedModel & H5 |
-| Web Framework | Streamlit |
-
-## Installation
+You need Python 3.11, 3.12 or 3.13.
 
 ```bash
-# Install dependencies
-pip install nltk tensorflow numpy streamlit
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
-# Run the desktop GUI
-python gui.py
-
-# Or run the web application
-streamlit run app.py
+streamlit run app.py           # web app, at http://localhost:8501
+python gui.py                  # desktop app (needs Tkinter)
+python -m medbot.cli           # terminal
 ```
 
-## Usage
+## Deploy it
 
-Simply run `gui.py` to launch the graphical interface. Enter health-related questions or symptoms in the text box and press Send to receive responses.
+### Streamlit Community Cloud (free)
 
-## Project Structure
+1. Sign in at [share.streamlit.io](https://share.streamlit.io) with GitHub and choose **Create app**.
+2. Pick this repository and branch, and set the file to `app.py`.
+3. Choose **Deploy**. The default Python 3.12 works, and there are no secrets to set.
+
+New commits to that branch are deployed automatically.
+
+### Docker
+
+```bash
+docker build -t medbot .
+docker run -p 8501:8501 medbot
+```
+
+The container listens on `$PORT` (8501 by default) and has a health check at `/_stcore/health`, so it also runs on hosts such as Render or Google Cloud Run. Allow about 1 GB of memory for TensorFlow.
+
+## How it works
+
+1. **Safety rules run first** (`medbot/safety.py`). Messages that suggest self-harm or an emergency get fixed advice and never reach the model. The rules prefer a false alarm to a miss.
+2. **A small Keras network picks an intent** (`medbot/engine.py`) from the stemmed words in the message.
+3. **MedBot says so when it isn't sure.** If it doesn't recognise most of the topic words, or its confidence is low, it asks the user to rephrase.
+
+Every answer is written in advance in `data/intents.json`. Nothing is generated. The app doesn't store conversations.
+
+### Accuracy
+
+On two batches of phrases scored before they influenced the training data, MedBot chose the right intent for 60 of 69 questions it covers (87%), and correctly declined 21 of 23 it doesn't cover. Most misses were requests to rephrase, not wrong answers.
+
+`python -m medbot.train` prints the score on `data/evaluation.json`. That score is higher because some of its misses were used to improve the training phrases.
+
+### Limitations
+
+- It understands English only, and each message on its own.
+- It matches words, so it doesn't understand negation such as "I don't have a fever".
+- The safety rules can't recognise every way of describing an emergency.
+
+## Change what it knows
+
+Edit `data/intents.json`, then retrain and test:
+
+```bash
+pip install -r requirements-dev.txt
+python -m medbot.train         # takes under a minute on a CPU
+pytest
+```
+
+Commit `models/` along with the intents, because a test fails if they don't match. Health claims need a source, and evaluation phrases must not be copied into the training data. Tests check both.
+
+## Project structure
 
 ```
-├── gui.py                    # Graphical user interface
-├── chatbot_py.py             # Core chatbot logic
-├── intents.json              # Intent definitions and responses
-├── chatbotmodel.h5           # Trained Keras model
-├── chatbot_model.model/      # TensorFlow SavedModel
-├── words.pkl                 # Processed vocabulary
-├── classes.pkl               # Intent classifications
-└── heart-disease.csv         # Dataset
+app.py                Web app (Streamlit)
+gui.py                Desktop app (Tkinter)
+medbot/
+  engine.py           Turns a message into a reply
+  safety.py           Emergency and crisis rules
+  text.py             Text processing shared by training and chat
+  train.py            Training and evaluation
+  cli.py              Terminal chat
+data/                 Intents, answers and evaluation phrases
+models/               Trained model and its vocabulary
+notebooks/            Separate heart disease analysis, not used by the chatbot
+tests/                Automated tests
 ```
-
-## Medical Disclaimer
-
-This chatbot is for informational purposes only and does not replace professional medical advice. For emergencies or serious health concerns, consult a qualified healthcare professional immediately.
-
-## Project Assets
-
-**Missing icon**: The `MedBot.jpg` file referenced in `gui.py` line 281 is not included in this repository. To run the desktop GUI:
-
-1. Add a `MedBot.jpg` image to the project root, or
-2. Replace `root.iconbitmap('MedBot.jpg')` in `gui.py` with `root.iconphoto(False, tkinter.PhotoImage())` and add a `root.wm_title("MedBot")` instead, or
-3. Use the Streamlit web app instead: `streamlit run app.py` (no image required)
 
 ## Contributing
 
-Contributions are welcome! Please open an issue first to discuss any changes.
+Please open an issue before a large change. Run `ruff check .`, `ruff format .` and `pytest` before you open a pull request.
 
-## License
+## Credits and license
 
-See [LICENSE](LICENSE) for details.
-
----
-
-![MedBot Logo](https://github.com/Tejaa-18/Health-Care-Chatbot/raw/main/gui.py)
-
-Created by Samarth Kumar Pal, Rakesh Kumar, Amber Kakkar, Akash Upadhyay
-
-⭐ Star this repository if you find it useful!
+Created by Samarth Kumar Pal, Rakesh Kumar, Amber Kakkar and Akash Upadhyay. Released under the [MIT License](LICENSE).

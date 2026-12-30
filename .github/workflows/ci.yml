@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: Install a virtual display for the desktop app tests
+        run: sudo apt-get update && sudo apt-get install -y xvfb
+      - name: Check that a window can open, so the desktop app tests are not skipped
+        run: xvfb-run -a python -c "import tkinter; tkinter.Tk().destroy()"
+      - run: xvfb-run -a pytest -ra
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker build -t medbot .
+      - name: Check that the container serves the app
+        run: |
+          docker run -d --name medbot -e PORT=8080 -p 8080:8080 medbot
+          for _ in $(seq 30); do
+            curl -fsS http://localhost:8080/_stcore/health && exit 0
+            sleep 2
+          done
+          docker logs medbot
+          exit 1
