@@ -1,0 +1,854 @@
+{
+  "conditions": [
+    {
+      "name": "COVID-19",
+      "synonyms": [
+        "covid",
+        "corona",
+        "coronavirus",
+        "corona virus",
+        "covid 19",
+        "sars cov 2"
+      ],
+      "source": "WHO: COVID-19",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/coronavirus-disease-(covid-19)",
+      "sections": {
+        "overview": "COVID-19 is an infection caused by the SARS-CoV-2 virus, which spreads through the air. Most people recover without treatment. Older people and those who are pregnant, have a weak immune system or have a condition such as diabetes, heart or lung disease are at higher risk.",
+        "symptoms": "- fever, chills and sore throat are the most common\n- muscle aches, tiredness, headache or a blocked nose\n- a new cough\n- nausea, vomiting or diarrhoea\n- loss or change of taste or smell",
+        "treatment": "What helps:\n\n- stay home, away from others, while you have symptoms\n- wear a well-fitting mask if you must be near people\n- people at high risk may need prescribed medicine, so contact a doctor early",
+        "prevention": "- clean your hands often\n- open windows and avoid crowded rooms\n- ask a doctor whether you should have a vaccine dose",
+        "doctor": "- you are at higher risk of severe illness\n- get emergency help for trouble breathing, confusion, drowsiness, lasting chest pain, or pale or bluish skin"
+      }
+    },
+    {
+      "name": "Typhoid",
+      "synonyms": [
+        "typhoid fever",
+        "enteric fever"
+      ],
+      "source": "WHO: Typhoid",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+      "sections": {
+        "overview": "Typhoid is a life-threatening infection caused by the bacterium Salmonella Typhi. It usually spreads through contaminated food or water. A blood test can confirm it.",
+        "symptoms": "- high fever that doesn't go away\n- tiredness and headache\n- nausea and stomach pain\n- constipation or diarrhoea\n- sometimes a rash",
+        "treatment": "Don't treat typhoid at home without a doctor:\n\n- typhoid needs antibiotics prescribed by a doctor, and some strains resist common ones\n- finish the full course, even if you feel better\n- wash your hands after using the toilet, and don't prepare food for others\n- go back for a test to check that the bacteria have gone",
+        "prevention": "- ask a doctor about the typhoid vaccine\n- drink boiled or treated water, and avoid ice unless it's from safe water\n- eat food that is fully cooked and still hot",
+        "doctor": "- you have had a high fever for several days, especially with stomach pain"
+      }
+    },
+    {
+      "name": "Chikungunya",
+      "synonyms": [
+        "chikungunya fever",
+        "chikungunya virus"
+      ],
+      "source": "WHO: Chikungunya",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/chikungunya",
+      "sections": {
+        "overview": "Chikungunya is a viral disease spread by mosquitoes that bite mainly in the daytime. It is easily confused with dengue, so a doctor may need to test for both. Most people recover fully.",
+        "symptoms": "- sudden fever\n- severe joint pain, which can last for weeks or longer\n- joint swelling, muscle pain and headache\n- nausea, tiredness and rash",
+        "treatment": "What helps:\n\n- there is no specific antiviral treatment, so care is aimed at the symptoms\n- rest and drink plenty of fluids\n- paracetamol is the recommended pain and fever medicine\n- avoid ibuprofen and aspirin until a doctor has ruled out dengue, because they can increase the risk of bleeding",
+        "prevention": "- use repellent and wear clothes that cover your skin\n- sleep under a treated net, including in the daytime\n- empty containers of standing water every week",
+        "doctor": "- you have a fever with severe joint pain\n- the person is a baby, older, or has other health problems"
+      }
+    },
+    {
+      "name": "High blood pressure",
+      "synonyms": [
+        "hypertension",
+        "high bp",
+        "blood pressure",
+        "bp"
+      ],
+      "source": "WHO: High blood pressure",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+      "sections": {
+        "overview": "High blood pressure means a reading of 140/90 mmHg or higher on two different days. Most people feel nothing, so the only way to know is to have it checked. Untreated, it can lead to heart attack, stroke and kidney disease.",
+        "symptoms": "- usually none\n- very high pressure (about 180/120 or more) can cause severe headache, chest pain, dizziness, trouble breathing, blurred vision or confusion; get medical care immediately",
+        "treatment": "What helps:\n\n- eat less salt and more vegetables and fruit\n- be active for at least 150 minutes a week\n- lose weight if you are overweight, stop tobacco and limit alcohol\n- take prescribed medicine every day, and don't stop it without asking your doctor",
+        "prevention": "- keep to a low-salt diet and a healthy weight\n- stay active, and don't smoke\n- have your blood pressure checked regularly",
+        "doctor": "- a reading is 140/90 or higher\n- you haven't had your blood pressure checked"
+      }
+    },
+    {
+      "name": "Polycystic ovary syndrome (PCOS)",
+      "synonyms": [
+        "pcos",
+        "pcod",
+        "polycystic ovary syndrome",
+        "polycystic ovarian syndrome",
+        "polycystic ovarian disease",
+        "pmos",
+        "polyendocrine metabolic ovarian syndrome"
+      ],
+      "source": "WHO: Polycystic ovary syndrome (PCOS)",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+      "sections": {
+        "overview": "PCOS is a common hormonal disorder, affecting about 1 in 10 women of reproductive age. It is a leading cause of irregular periods and difficulty getting pregnant, and raises the risk of type 2 diabetes. There is no cure, but treatment reduces the symptoms.",
+        "symptoms": "- irregular, missed, heavy or painful periods\n- difficulty getting pregnant\n- extra hair on the face or body, or thinning hair on the head\n- acne or oily skin\n- weight gain, especially around the belly",
+        "treatment": "What helps:\n\n- healthy eating and regular activity help, even without weight loss\n- a doctor may prescribe hormonal pills to regulate periods and reduce acne or hair growth\n- fertility treatments can help if you want to become pregnant",
+        "doctor": "- your periods are irregular or have stopped\n- you are having trouble getting pregnant"
+      }
+    },
+    {
+      "name": "Leprosy",
+      "synonyms": [
+        "hansens disease",
+        "hansen disease"
+      ],
+      "source": "WHO: Leprosy",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+      "sections": {
+        "overview": "Leprosy is a bacterial infection that mainly affects the skin and nerves. It is curable, and early treatment prevents disability. It doesn't spread through casual contact such as shaking hands or sharing meals.",
+        "symptoms": "- a pale or reddish skin patch with loss of feeling\n- thickened nerves, with numbness or weak muscles",
+        "treatment": "Treatment:\n\n- a combination of medicines (multidrug therapy) cures leprosy, usually over 6 or 12 months\n- WHO provides these medicines free of cost\n- finish the whole course",
+        "doctor": "- you have a skin patch that feels numb. Early treatment prevents permanent damage"
+      },
+      "look": {
+        "needs": [
+          "pale_patch",
+          "numb"
+        ],
+        "scores": {
+          "numb": 5,
+          "pale_patch": 3,
+          "scaly_patch": 1,
+          "weeks": 1
+        }
+      }
+    },
+    {
+      "name": "Snake bite",
+      "synonyms": [
+        "snakebite",
+        "snake bites"
+      ],
+      "source": "WHO: Snake bite",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming",
+      "sections": {
+        "overview": "Treat every snake bite as an emergency, even if the person feels well. Venom can stop breathing, cause bleeding and damage the kidneys. Antivenom works, but only a hospital can give it.",
+        "treatment": "What to do:\n\n- call 112 or get to a hospital straight away\n- don't wait for symptoms, and don't rely on traditional remedies",
+        "doctor": "- go immediately, every time"
+      }
+    },
+    {
+      "name": "Animal bites and rabies",
+      "synonyms": [
+        "rabies",
+        "dog bite",
+        "dog bites",
+        "bitten by a dog",
+        "dog bit me",
+        "dog bit",
+        "dog has bitten",
+        "cat bite",
+        "cat scratch",
+        "monkey bite",
+        "bitten by a monkey",
+        "animal bite",
+        "animal bites",
+        "dog scratch",
+        "bitten by a cat",
+        "stray dog bite"
+      ],
+      "source": "WHO: Animal bites and rabies",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "sections": {
+        "overview": "A bite or scratch from a dog, cat, monkey or other mammal can spread rabies. Rabies is almost always fatal once symptoms begin, but prompt treatment prevents it. Don't wait to see whether the animal or the person becomes ill.",
+        "symptoms": "- fever, and pain or tingling at the wound, often weeks or months after the bite\n- later, confusion, fear of water, or paralysis",
+        "treatment": "What to do now:\n\n- wash the wound with soap and running water for at least 15 minutes, straight away\n- go to a hospital or clinic the same day for rabies vaccine, and ask whether you need immunoglobulin\n- complete every vaccine dose you are given",
+        "prevention": "- vaccinate pet dogs and cats\n- teach children not to approach unfamiliar animals",
+        "doctor": "- you have any bite or scratch from an animal that could have rabies, even a small one\n- call 112 for heavy bleeding"
+      }
+    },
+    {
+      "name": "Food poisoning",
+      "synonyms": [
+        "bad food",
+        "stomach upset after eating"
+      ],
+      "source": "NHS: Food poisoning",
+      "url": "https://www.nhs.uk/conditions/food-poisoning/",
+      "sections": {
+        "overview": "Food poisoning comes from eating food contaminated with germs. Symptoms usually start within a few hours or days, and most people get better at home within a week.",
+        "symptoms": "- feeling or being sick\n- diarrhoea\n- stomach pain\n- a high temperature\n- feeling generally unwell",
+        "treatment": "What helps:\n\n- drink plenty of fluids in small sips, and ask a pharmacist about oral rehydration salts (ORS)\n- rest, and eat when you feel able to\n- keep breastfeeding or bottle feeding a baby\n- don't give medicine to stop diarrhoea to children under 12",
+        "prevention": "- cook and reheat food thoroughly\n- don't leave food out, and wash your hands before handling it",
+        "doctor": "- you can't keep fluids down, or are passing very little urine\n- there is blood in the diarrhoea\n- diarrhoea lasts more than 7 days, or vomiting more than 2\n- a baby under 12 months is ill\n- call 112 for vomiting blood, confusion, a stiff neck, or sudden severe stomach pain or headache"
+      }
+    },
+    {
+      "name": "Tonsillitis",
+      "synonyms": [
+        "tonsils",
+        "swollen tonsils",
+        "tonsil infection"
+      ],
+      "source": "NHS: Tonsillitis",
+      "url": "https://www.nhs.uk/conditions/tonsillitis/",
+      "sections": {
+        "overview": "Tonsillitis is swelling of the tonsils at the sides of the throat, usually caused by a virus. It normally clears up on its own in 3 to 4 days.",
+        "symptoms": "- a sore throat and trouble swallowing\n- a high temperature, headache or earache\n- coughing and tiredness\n- sometimes swollen neck glands, or white patches on the tonsils",
+        "treatment": "What helps:\n\n- rest and have cool drinks\n- paracetamol can ease the pain; follow the label\n- adults can gargle with warm salty water\n- antibiotics only help if bacteria are the cause, so a doctor has to decide",
+        "doctor": "- it lasts more than a week, or keeps coming back\n- there are pus-filled spots on the tonsils\n- it's too painful to eat or drink\n- call 112 if you can't swallow, open your mouth or breathe properly"
+      }
+    },
+    {
+      "name": "Ringworm",
+      "synonyms": [
+        "tinea",
+        "tinea corporis",
+        "jock itch",
+        "daad",
+        "fungal skin infection",
+        "fungal infection"
+      ],
+      "source": "NHS: Ringworm",
+      "url": "https://www.nhs.uk/conditions/ringworm/",
+      "sections": {
+        "overview": "Ringworm is a common fungal infection of the skin. It isn't caused by worms. It spreads through close contact, and through shared towels, combs and bedding.",
+        "symptoms": "- a rash that is usually ring-shaped\n- skin that is scaly, dry, swollen or itchy\n- redness, or skin darker than the area around it\n- patchy hair loss if it's on the scalp",
+        "treatment": "What helps:\n\n- ask a pharmacist for an antifungal medicine\n- use it for the full time, even after the rash has gone\n- wash towels and sheets often, and don't share them\n- don't scratch, because that can spread it",
+        "doctor": "- it doesn't improve with antifungal medicine\n- it's on your scalp\n- you have diabetes or a weak immune system"
+      },
+      "look": {
+        "needs": [
+          "ring",
+          "scaly_patch"
+        ],
+        "scores": {
+          "ring": 5,
+          "scaly_patch": 2,
+          "itchy": 2,
+          "groin": 1,
+          "scalp": 1
+        }
+      }
+    },
+    {
+      "name": "Boils",
+      "synonyms": [
+        "boil",
+        "carbuncle",
+        "phoda",
+        "skin abscess"
+      ],
+      "source": "NHS: Boils",
+      "url": "https://www.nhs.uk/conditions/boils/",
+      "sections": {
+        "overview": "A boil is a hard, painful lump that fills with pus. Most go away on their own.",
+        "symptoms": "- an itchy or tender spot that becomes a painful lump\n- pus in the middle, which may leak\n- several boils together are called a carbuncle",
+        "treatment": "What helps:\n\n- hold a clean, warm, wet cloth on it for 10 minutes, 4 times a day\n- keep it clean and covered\n- don't squeeze or pierce it\n- don't share towels",
+        "doctor": "- you've had it for 2 weeks, or keep getting them\n- it's on your face\n- the skin around it is hot, painful and swollen\n- you feel feverish, or have diabetes or a weak immune system"
+      },
+      "look": {
+        "needs": [
+          "pus_lump"
+        ],
+        "scores": {
+          "pus_lump": 5,
+          "painful": 2,
+          "groin": 1
+        }
+      }
+    },
+    {
+      "name": "Heat rash",
+      "synonyms": [
+        "prickly heat",
+        "sweat rash",
+        "miliaria",
+        "ghamori"
+      ],
+      "source": "NHS: Heat rash",
+      "url": "https://www.nhs.uk/conditions/heat-rash-prickly-heat/",
+      "sections": {
+        "overview": "Heat rash happens when sweat glands get blocked. It's harmless, doesn't spread to other people, and usually clears once the skin stays cool.",
+        "symptoms": "- small raised spots\n- an itchy, prickly feeling\n- mild swelling",
+        "treatment": "What helps:\n\n- wear loose cotton clothes and take cool baths or showers\n- put a cool, damp cloth on the skin for up to 20 minutes\n- pat it instead of scratching\n- ask a pharmacist about calamine lotion",
+        "doctor": "- it doesn't improve after a few days\n- a baby has a rash and you're worried"
+      },
+      "look": {
+        "needs": [
+          "small_bumps"
+        ],
+        "scores": {
+          "small_bumps": 3,
+          "after_heat": 5,
+          "itchy": 1,
+          "burning": 1,
+          "trunk": 1,
+          "groin": 1
+        }
+      }
+    },
+    {
+      "name": "Stye",
+      "synonyms": [
+        "styes",
+        "eyelid lump",
+        "sty"
+      ],
+      "source": "NHS: Stye",
+      "url": "https://www.nhs.uk/conditions/stye/",
+      "sections": {
+        "overview": "A stye is a small, painful lump on or inside the eyelid. It normally heals without treatment.",
+        "symptoms": "- a painful lump on the eyelid, sometimes filled with pus\n- a red, watery eye",
+        "treatment": "What helps:\n\n- hold a clean, warm, wet cloth on the eye for 5 to 10 minutes, 2 to 4 times a day\n- don't burst it\n- avoid contact lenses and eye make-up until it heals",
+        "doctor": "- it's very painful, or your vision changes\n- the infection spreads to the eye or eyelid\n- it isn't better within a few weeks"
+      },
+      "look": {
+        "needs": [
+          "eyelid_lump"
+        ],
+        "scores": {
+          "eyelid_lump": 6,
+          "eye": 1,
+          "painful": 1
+        }
+      }
+    },
+    {
+      "name": "Contact dermatitis",
+      "synonyms": [
+        "skin allergy",
+        "allergic rash",
+        "allergic contact dermatitis"
+      ],
+      "source": "NHS: Contact dermatitis",
+      "url": "https://www.nhs.uk/conditions/contact-dermatitis/symptoms/",
+      "sections": {
+        "overview": "Contact dermatitis is a reaction to something that touched your skin, such as a detergent, metal, plant, hair dye or cosmetic. It can appear straight away or some time afterwards.",
+        "symptoms": "- dry, red, itchy or burning skin\n- cracked skin or blisters\n- most often on the hands when it's an allergy",
+        "treatment": "What helps:\n\n- work out what caused it, and stop touching or using it\n- rinse the skin with water after contact\n- ask a pharmacist about a moisturiser",
+        "doctor": "- it's severe, or gets rapidly worse\n- there is discharge, increasing pain or fever, which can mean infection"
+      },
+      "look": {
+        "needs": [
+          "scaly_patch",
+          "dry_cracked",
+          "blisters",
+          "small_bumps"
+        ],
+        "scores": {
+          "after_contact": 6,
+          "itchy": 1,
+          "burning": 1,
+          "dry_cracked": 1,
+          "blisters": 1,
+          "hands": 1
+        }
+      }
+    },
+    {
+      "name": "Cellulitis",
+      "synonyms": [
+        "skin infection"
+      ],
+      "source": "NHS: Cellulitis",
+      "url": "https://www.nhs.uk/conditions/cellulitis/",
+      "sections": {
+        "overview": "Cellulitis is a bacterial infection of the deeper layers of the skin. It needs prompt treatment with antibiotics, because it can spread to the blood, muscles and bones.",
+        "symptoms": "- skin that is painful, hot and swollen\n- redness, which can be harder to see on brown or black skin\n- sometimes blisters, fever or swollen glands",
+        "treatment": "What to do:\n\n- see a doctor today, because antibiotics have to be prescribed\n- finish the whole course\n- raise the affected area to reduce swelling",
+        "doctor": "- you have these symptoms; early treatment matters\n- call 112 if you also have confusion, fast breathing or heartbeat, faintness, purple patches, or cold, clammy skin"
+      },
+      "look": {
+        "needs": [
+          "hot_swollen"
+        ],
+        "urgent": true,
+        "scores": {
+          "hot_swollen": 6,
+          "painful": 2,
+          "fever": 2,
+          "legs": 1
+        }
+      }
+    },
+    {
+      "name": "Scabies",
+      "synonyms": [
+        "mites",
+        "khujli"
+      ],
+      "source": "NHS: Scabies",
+      "url": "https://www.nhs.uk/conditions/scabies/",
+      "sections": {
+        "overview": "Scabies is an itchy rash caused by tiny mites. It spreads through close skin contact, and has nothing to do with poor hygiene.",
+        "symptoms": "- intense itching, especially at night\n- small raised spots\n- thin lines with a dot at one end\n- common between the fingers, and around the wrists, waist and groin",
+        "treatment": "What helps:\n\n- get a scabies cream or lotion from a pharmacist, and repeat it after 7 days\n- treat everyone in the home at the same time\n- wash bedding and clothes at 60°C on the first day\n- itching can carry on for a few weeks after the mites are gone",
+        "doctor": "- the person is under 2 years old\n- the skin looks infected or crusted\n- it still itches 2 to 4 weeks after treatment"
+      },
+      "look": {
+        "needs": [
+          "small_bumps",
+          "tracks"
+        ],
+        "scores": {
+          "tracks": 4,
+          "itchy_night": 4,
+          "others_itch": 3,
+          "small_bumps": 2,
+          "itchy": 1,
+          "hands": 1,
+          "groin": 1
+        }
+      }
+    },
+    {
+      "name": "Conjunctivitis",
+      "synonyms": [
+        "pink eye",
+        "pinkeye",
+        "red eye",
+        "eye flu",
+        "sticky eye",
+        "madras eye"
+      ],
+      "source": "NHS: Conjunctivitis",
+      "url": "https://www.nhs.uk/conditions/conjunctivitis/",
+      "sections": {
+        "overview": "Conjunctivitis makes the eyes red and sore. It can come from an infection, which spreads easily, or an allergy, which doesn't.",
+        "symptoms": "- red eyes, usually both\n- a burning or gritty feeling\n- pus that sticks to the lashes\n- itching and watering",
+        "treatment": "What helps:\n\n- wipe the lashes with cooled, boiled water and clean cotton, using a new piece for each eye\n- hold a cool, wet cloth on the eyes\n- don't wear contact lenses until it clears\n- wash your hands often, and don't share towels or pillows\n- don't use someone else's eye drops, or steroid drops without a prescription",
+        "doctor": "- your eye is painful, sensitive to light or very red, or your vision changes; get seen today\n- a baby under 30 days old has red, sticky eyes; get seen today\n- it hasn't cleared within 7 days"
+      },
+      "look": {
+        "needs": [
+          "red_eye"
+        ],
+        "scores": {
+          "red_eye": 6,
+          "itchy": 1,
+          "burning": 1
+        }
+      }
+    },
+    {
+      "name": "Impetigo",
+      "synonyms": [
+        "crusty sores"
+      ],
+      "source": "NHS: Impetigo",
+      "url": "https://www.nhs.uk/conditions/impetigo/",
+      "sections": {
+        "overview": "Impetigo is a bacterial skin infection that spreads very easily. It is common in young children.",
+        "symptoms": "- sores or blisters that burst quickly\n- crusty, golden-brown patches, often near the nose and mouth\n- itching, and sometimes pain",
+        "treatment": "What helps:\n\n- see a doctor or pharmacist, because it usually needs antiseptic or antibiotic cream\n- wash the sores with soap and water, and dry them\n- don't touch or scratch them, and don't share towels\n- stay home from school or work until it stops being contagious, about 48 hours after treatment starts",
+        "doctor": "- you think you or your child has impetigo\n- a baby is affected, or it comes back or gets worse after treatment"
+      },
+      "look": {
+        "needs": [
+          "honey_crust"
+        ],
+        "scores": {
+          "honey_crust": 6,
+          "mouth": 1,
+          "face": 1,
+          "blisters": 1
+        }
+      }
+    },
+    {
+      "name": "Shingles",
+      "synonyms": [
+        "herpes zoster",
+        "zoster"
+      ],
+      "source": "NHS: Shingles",
+      "url": "https://www.nhs.uk/conditions/shingles/",
+      "sections": {
+        "overview": "Shingles is a painful, blistering rash on one side of the body. It is caused by the chickenpox virus becoming active again.",
+        "symptoms": "- tingling or pain in an area of skin, a few days before the rash\n- blisters that ooze and then scab, on one side of the body only\n- headache, or feeling unwell",
+        "treatment": "What helps:\n\n- see a doctor quickly, because antiviral medicine works best within 3 days of the rash\n- paracetamol can ease the pain; follow the label\n- keep the rash clean, dry and loosely covered\n- stay away from pregnant women, newborns and people with weak immunity while it's oozing",
+        "doctor": "- you think you have shingles, ideally within 3 days\n- get seen today if it's near your eye or nose, you're pregnant, or you have weak immunity"
+      },
+      "look": {
+        "needs": [
+          "blisters"
+        ],
+        "scores": {
+          "blisters": 3,
+          "one_side": 4,
+          "painful": 2,
+          "burning": 2
+        }
+      }
+    },
+    {
+      "name": "Hives",
+      "synonyms": [
+        "urticaria",
+        "nettle rash"
+      ],
+      "source": "NHS: Hives",
+      "url": "https://www.nhs.uk/conditions/hives/",
+      "sections": {
+        "overview": "Hives are raised, itchy bumps or patches, often from an allergic reaction. They usually settle within a few days.",
+        "symptoms": "- raised bumps or patches in many shapes and sizes\n- itching, stinging or burning\n- patches that can appear anywhere",
+        "treatment": "What helps:\n\n- avoid anything that seems to trigger it\n- ask a pharmacist whether an antihistamine suits you",
+        "doctor": "- it doesn't improve after 2 days, or is spreading\n- call 112 if the lips, face, mouth or throat swell, or breathing is difficult"
+      },
+      "look": {
+        "needs": [
+          "welts"
+        ],
+        "scores": {
+          "welts": 6,
+          "itchy": 1,
+          "burning": 1,
+          "after_contact": 1,
+          "all_over": 1
+        }
+      }
+    },
+    {
+      "name": "Chickenpox",
+      "synonyms": [
+        "varicella",
+        "chicken pox"
+      ],
+      "source": "NHS: Chickenpox",
+      "url": "https://www.nhs.uk/conditions/chickenpox/",
+      "sections": {
+        "overview": "Chickenpox is a viral infection that causes an itchy, spotty rash. The spots turn into blisters and then scabs, and all three stages can be present together. It spreads easily.",
+        "symptoms": "- itchy spots anywhere on the body, which blister and then scab\n- fever, aches and loss of appetite",
+        "treatment": "What helps:\n\n- drink plenty of fluids, and stay home until every spot has scabbed over\n- keep nails short, and pat instead of scratching\n- paracetamol can ease fever; follow the label\n- don't use ibuprofen unless a doctor says so, and never give aspirin to a child",
+        "doctor": "- you're pregnant, have weak immunity, or a newborn is affected; get advice today\n- the skin around the spots becomes hot, painful or swollen"
+      },
+      "look": {
+        "needs": [
+          "blisters"
+        ],
+        "scores": {
+          "blisters": 3,
+          "fever": 2,
+          "itchy": 2,
+          "all_over": 3,
+          "trunk": 1
+        }
+      }
+    },
+    {
+      "name": "Hand, foot and mouth disease",
+      "synonyms": [
+        "hand foot and mouth",
+        "hfmd",
+        "hand foot mouth"
+      ],
+      "source": "NHS: Hand, foot and mouth disease",
+      "url": "https://www.nhs.uk/conditions/hand-foot-mouth-disease/",
+      "sections": {
+        "overview": "Hand, foot and mouth disease is a viral infection, common in children. It usually gets better on its own in 7 to 10 days.",
+        "symptoms": "- sore throat, fever and not wanting to eat\n- mouth ulcers\n- spots or blisters on the hands and feet",
+        "treatment": "What helps:\n\n- give cool drinks and soft food\n- paracetamol can ease a sore mouth; follow the label\n- antibiotics don't help\n- avoid hot, salty, spicy or acidic food and drinks",
+        "doctor": "See a doctor the same day if:\n\n- the fever is very high\n- the child isn't drinking, or is passing very little urine\n\nAlso see a doctor if you're pregnant and catch it, or it hasn't improved after 7 to 10 days."
+      },
+      "look": {
+        "needs": [
+          "blisters",
+          "small_bumps"
+        ],
+        "scores": {
+          "mouth_ulcers": 5,
+          "hands": 2,
+          "feet": 2,
+          "blisters": 1,
+          "fever": 1
+        }
+      }
+    },
+    {
+      "name": "Insect bites and stings",
+      "synonyms": [
+        "insect bite",
+        "mosquito bite",
+        "bug bite",
+        "bee sting",
+        "wasp sting",
+        "tick bite",
+        "flea bite",
+        "mosquito bites"
+      ],
+      "source": "NHS: Insect bites and stings",
+      "url": "https://www.nhs.uk/conditions/insect-bites-and-stings/",
+      "sections": {
+        "overview": "Most insect bites and stings cause a small, itchy or painful lump that settles by itself.",
+        "symptoms": "- pain or itching where you were bitten or stung\n- a small, swollen lump\n- several lumps in a group",
+        "treatment": "What helps:\n\n- scrape out a bee sting sideways with a fingernail or card, not tweezers\n- remove a tick with fine tweezers, pulling slowly upwards from close to the skin\n- wash the area with soap and water\n- use a cool, damp cloth for swelling, and don't scratch",
+        "doctor": "- it gets more painful, hot or swollen\n- you get a fever or a spreading rash afterwards, which could be dengue, malaria or another infection\n- call 112 for trouble breathing, or a swollen face, mouth or throat"
+      },
+      "look": {
+        "needs": [
+          "small_bumps",
+          "welts"
+        ],
+        "scores": {
+          "after_bite": 6,
+          "small_bumps": 2,
+          "itchy": 1,
+          "painful": 1,
+          "legs": 1
+        }
+      }
+    },
+    {
+      "name": "Eczema",
+      "synonyms": [
+        "atopic eczema",
+        "atopic dermatitis",
+        "dry itchy skin"
+      ],
+      "source": "NHS: Eczema",
+      "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+      "sections": {
+        "overview": "Atopic eczema makes skin dry, itchy and cracked. It comes and goes, often starts in childhood, and isn't contagious.",
+        "symptoms": "- itchy, dry, cracked or scaly skin\n- common on the elbows, knees and hands, and on babies' faces\n- skin that is redder, paler or darker than the area around it",
+        "treatment": "What helps:\n\n- use a plain moisturiser at least twice a day, and wash with it instead of soap\n- avoid triggers such as soap, detergent and some fabrics\n- keep cool, and rub gently instead of scratching\n- a doctor may prescribe a steroid cream; don't use one without advice",
+        "doctor": "- you or your child has these symptoms\n- get seen today if it's weeping, crusty, painful, or comes with a fever"
+      },
+      "look": {
+        "needs": [
+          "dry_cracked",
+          "scaly_patch"
+        ],
+        "scores": {
+          "dry_cracked": 4,
+          "itchy": 2,
+          "weeks": 1,
+          "arms": 1,
+          "legs": 1,
+          "scaly_patch": 1
+        }
+      }
+    },
+    {
+      "name": "Psoriasis",
+      "synonyms": [
+        "plaque psoriasis",
+        "scalp psoriasis"
+      ],
+      "source": "NHS: Psoriasis",
+      "url": "https://www.nhs.uk/conditions/psoriasis/",
+      "sections": {
+        "overview": "Psoriasis is a long-term condition that causes flaky, scaly patches of skin. It isn't contagious.",
+        "symptoms": "- dry, sore patches with silvery-white scales, or grey on darker skin\n- common on the scalp, elbows, knees and lower back\n- dents in the nails",
+        "treatment": "What helps:\n\n- see a doctor, because treatment is usually a prescribed cream or light therapy\n- use moisturisers\n- triggers can include stress, smoking, alcohol and some infections",
+        "doctor": "- you think you have psoriasis, or your joints also hurt or swell\n- call 112 if skin turns red quickly with pus-filled bumps, or you have a fever"
+      },
+      "look": {
+        "needs": [
+          "scaly_patch"
+        ],
+        "scores": {
+          "scaly_patch": 3,
+          "silvery": 4,
+          "weeks": 2,
+          "scalp": 1,
+          "arms": 1,
+          "legs": 1
+        }
+      }
+    },
+    {
+      "name": "Acne",
+      "synonyms": [
+        "pimples",
+        "pimple",
+        "blackheads",
+        "whiteheads",
+        "zits"
+      ],
+      "source": "NHS: Acne",
+      "url": "https://www.nhs.uk/conditions/acne/",
+      "sections": {
+        "overview": "Acne happens when hair follicles get blocked with oil and dead skin. It is very common, especially in the teenage years, and treatment works.",
+        "symptoms": "- oily skin with whiteheads, blackheads or red, pus-filled spots\n- sometimes deep, painful lumps\n- mostly on the face, chest and back",
+        "treatment": "What helps:\n\n- wash twice a day with a gentle cleanser\n- ask a pharmacist about benzoyl peroxide or salicylic acid\n- choose products labelled non-comedogenic\n- don't pick or squeeze the spots",
+        "doctor": "- treatment from a pharmacy isn't helping\n- the spots are deep, painful or scarring\n- it's affecting your mood"
+      },
+      "look": {
+        "needs": [
+          "pimples"
+        ],
+        "scores": {
+          "pimples": 6,
+          "face": 1,
+          "trunk": 1,
+          "weeks": 1
+        }
+      }
+    },
+    {
+      "name": "Vitiligo",
+      "synonyms": [
+        "white patches",
+        "leucoderma",
+        "leukoderma",
+        "safed daag"
+      ],
+      "source": "NHS: Vitiligo",
+      "url": "https://www.nhs.uk/conditions/vitiligo/",
+      "sections": {
+        "overview": "Vitiligo causes pale or white patches where the skin has lost its colour. It isn't an infection and can't be caught from someone.",
+        "symptoms": "- pale patches that turn white, often on the face, neck, hands and skin creases\n- hair in the area turning white or grey\n- usually no pain or itching",
+        "treatment": "What helps:\n\n- protect the patches with high-SPF sunscreen\n- skin camouflage cream can cover them\n- a doctor may offer steroid creams or other treatment",
+        "doctor": "- you have new pale patches. A doctor can check for other causes, especially if a patch feels numb"
+      },
+      "look": {
+        "needs": [
+          "pale_patch"
+        ],
+        "scores": {
+          "pale_patch": 5,
+          "no_feeling_change": 2,
+          "weeks": 1,
+          "face": 1,
+          "hands": 1
+        }
+      }
+    },
+    {
+      "name": "Melanoma and changing moles",
+      "synonyms": [
+        "changing mole",
+        "mole changed",
+        "mole bleeding",
+        "suspicious mole"
+      ],
+      "source": "NHS: Melanoma and changing moles",
+      "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/",
+      "sections": {
+        "overview": "A new mole, or one that changes, can be a sign of melanoma, a serious skin cancer. Most moles are harmless, but only an examination can tell. Finding melanoma early makes it easier to treat.",
+        "symptoms": "- a mole that changes size, shape or colour\n- uneven edges, or a mix of colours\n- a mole that is bleeding, itchy, crusty or sore\n- a dark mark on a palm, sole or under a nail",
+        "treatment": "What to do:\n\n- book a doctor or dermatologist appointment soon\n- take photos with a coin beside the mole to record changes\n- don't try to remove it or put anything on it",
+        "doctor": "- you have any mole or mark like this, even if it doesn't hurt"
+      },
+      "look": {
+        "needs": [
+          "mole"
+        ],
+        "urgent": true,
+        "scores": {
+          "mole": 8
+        }
+      }
+    },
+    {
+      "name": "Fatty liver disease",
+      "synonyms": [
+        "Fatty liver",
+        "Non-alcoholic fatty liver disease",
+        "Nonalcoholic fatty liver disease",
+        "NAFLD",
+        "MASLD"
+      ],
+      "source": "NHS: Non-alcoholic fatty liver disease",
+      "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/",
+      "sections": {
+        "overview": "Fatty liver disease is a build-up of fat in the liver. It is very common, and most people only have the first stage, which doesn't usually cause problems. In a small number of people it slowly damages the liver.",
+        "symptoms": "It doesn't usually cause symptoms, and is often found during tests for something else. Some people have:\n\n- tiredness\n- feeling generally unwell\n- pain or discomfort under the right side of the ribs",
+        "causes": "It is more likely if you:\n\n- are overweight, especially around the waist\n- have type 2 diabetes, high blood pressure, high cholesterol or polycystic ovary syndrome\n- don't have a healthy diet or don't exercise much\n- are over 50",
+        "treatment": "Changes to daily life can reduce the fat and help the liver recover:\n\n- lose weight if you're overweight\n- eat a balanced diet\n- aim for at least 150 minutes of exercise a week\n- limit alcohol, and don't smoke\n\nPeople with liver damage also need care from a liver specialist.",
+        "doctor": "See a doctor if you think you have it or are at higher risk. Blood tests and a scan can check. If you've been diagnosed, have a check-up at least once a year."
+      }
+    },
+    {
+      "name": "Cervical spondylosis",
+      "synonyms": [
+        "Neck arthritis",
+        "Cervical osteoarthritis"
+      ],
+      "source": "NHS: Cervical spondylosis",
+      "url": "https://www.nhs.uk/conditions/cervical-spondylosis/",
+      "sections": {
+        "overview": "Cervical spondylosis is wear and tear of the bones and discs in the neck. It is a normal part of ageing, common after 40, and many people have no symptoms.",
+        "symptoms": "- neck and shoulder pain or stiffness that comes and goes\n- headaches that often start at the back of the neck",
+        "causes": "Ageing causes most cases. A past neck injury or a family history makes it more likely.",
+        "treatment": "What helps:\n\n- gentle neck exercises\n- better posture\n- everyday pain relief, if a pharmacist says it's safe for you\n\nIf it doesn't improve in a few weeks, physiotherapy may help. Surgery is only considered if a nerve or the spinal cord is affected.",
+        "doctor": "See a doctor if the pain or stiffness lasts more than a few weeks.\n\nGet help the same day for sudden severe neck pain, pain that is quickly getting worse, weak or heavy arms or legs, or pins and needles in an arm.\n\nCall 112 for new problems walking, loss of bladder or bowel control, sudden clumsiness, a drooping face, or slurred speech."
+      }
+    }
+  ],
+  "aliases": {
+    "vomiting": "Nausea and Vomiting",
+    "nausea": "Nausea and Vomiting",
+    "dizziness": "Dizziness and Vertigo",
+    "dizzy": "Dizziness and Vertigo",
+    "swollen feet": "Edema",
+    "swelling": "Edema",
+    "sickle cell": "Sickle Cell Anemia",
+    "itchy skin": "Itching",
+    "piles": "Hemorrhoids",
+    "loose motion": "Diarrhea",
+    "loose motions": "Diarrhea",
+    "acidity": "GERD",
+    "acid reflux": "GERD",
+    "gastric trouble": "Indigestion",
+    "gas trouble": "Gas",
+    "kidney stone": "Kidney Stones",
+    "flu": "Flu",
+    "influenza": "Flu",
+    "white discharge": "Vaginal Diseases",
+    "low hemoglobin": "Anemia",
+    "thyroid": "Thyroid Diseases",
+    "paralysis": "Paralysis",
+    "fits": "Epilepsy",
+    "jaundice": "Jaundice",
+    "period pain": "Menstruation",
+    "sunstroke": "Heat Illness",
+    "heat stroke": "Heat Illness",
+    "tooth ache": "Tooth Disorders",
+    "toothache": "Tooth Disorders",
+    "hair fall": "Hair Loss",
+    "ed": "Erectile Dysfunction",
+    "slip disc": "Herniated Disk",
+    "slipped disc": "Herniated Disk",
+    "brain fever": "Encephalitis",
+    "uti": "Urinary Tract Infections",
+    "urine infection": "Urinary Tract Infections",
+    "urinary infection": "Urinary Tract Infections",
+    "stomach ulcer": "Peptic Ulcer",
+    "knee pain": "Knee Injuries and Disorders",
+    "tb": "Tuberculosis",
+    "high cholesterol": "Cholesterol",
+    "vitamin d deficiency": "Vitamin D",
+    "heart disease": "Heart Diseases",
+    "kidney failure": "Kidney Failure",
+    "joint pain": "Joint Disorders",
+    "monkeypox": "Monkeypox Virus Infections",
+    "hiv": "HIV/AIDS",
+    "aids": "HIV/AIDS",
+    "dengue fever": "Dengue",
+    "cataract": "Cataract",
+    "stomach pain": "Abdominal Pain",
+    "stomach ache": "Abdominal Pain",
+    "tummy pain": "Abdominal Pain",
+    "back ache": "Back Pain",
+    "backache": "Back Pain",
+    "ear ache": "Ear Infections",
+    "earache": "Ear Infections",
+    "gerd": "GERD",
+    "migraine": "Migraine",
+    "underactive thyroid": "Hypothyroidism",
+    "overactive thyroid": "Hyperthyroidism",
+    "cancer": "Cancer",
+    "neck pain": "Neck Injuries and Disorders",
+    "prostate enlargement": "Enlarged Prostate (BPH)",
+    "gallbladder stones": "Gallstones",
+    "gallbladder stone": "Gallstones",
+    "a cold": "Common Cold",
+    "polio": "Polio and Post-Polio Syndrome",
+    "panic attack": "Panic Disorder",
+    "panic attacks": "Panic Disorder",
+    "carpal tunnel": "Carpal Tunnel Syndrome",
+    "frozen shoulder": "Shoulder Injuries and Disorders",
+    "hair is falling": "Hair Loss",
+    "hair falling": "Hair Loss",
+    "losing my hair": "Hair Loss",
+    "nose bleed": "Nose Injuries and Disorders",
+    "nose bleeding": "Nose Injuries and Disorders",
+    "nosebleed": "Nose Injuries and Disorders"
+  }
+}

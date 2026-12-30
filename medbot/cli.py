@@ -1,12 +1,12 @@
 """Chat in the terminal: ``python -m medbot.cli``."""
 
-from medbot.engine import ChatEngine
+from medbot.engine import ChatEngine, plain_text
 
 
 def main() -> None:
-    print("Loading MedBot...")
+    print("Loading Medical Bot...")
     engine = ChatEngine.load()
-    print("MedBot gives general health information, not medical advice. In an emergency, call 112.")
+    print("General health information, not medical advice. In an emergency, call 112.")
     print('Type a question, or "quit" to leave.\n')
     while True:
         try:
@@ -19,7 +19,7 @@ def main() -> None:
         if not message:
             continue
         reply = engine.respond(message)
-        print(f"\nMedBot: {reply.text}")
+        print(f"\nMedical Bot: {plain_text(reply)}")
         for title, url in reply.sources:
             print(f"  Source: {title} ({url})")
         print()

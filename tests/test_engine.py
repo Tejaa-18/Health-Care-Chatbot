@@ -1,12 +1,21 @@
 import json
+import subprocess
+import sys
 
 import numpy as np
 import pytest
 
-from medbot.engine import FALLBACK_TEXT, METADATA_FILE, ChatEngine, ModelError, load_intents
-from medbot.paths import MODEL_DIR
+from medbot.engine import (
+    FALLBACK_TEXT,
+    METADATA_FILE,
+    ChatEngine,
+    ModelError,
+    load_intents,
+    plain_text,
+)
+from medbot.paths import MODEL_DIR, ROOT
 from medbot.text import tokenize, vectorize
-from medbot.train import build_dataset, evaluate, patterns_digest, save
+from medbot.train import build_dataset, evaluate, fit, patterns_digest, save
 
 INTENTS = load_intents()
 
@@ -42,9 +51,9 @@ def test_evaluation_phrases_are_not_in_the_training_data():
     assert not [message for message, _ in cases if " ".join(tokenize(message)) in trained]
 
 
-@pytest.mark.parametrize("message", ["Headache", "headache", "HEADACHE!"])
+@pytest.mark.parametrize("message", ["Runny nose", "runny nose", "RUNNY NOSE!"])
 def test_case_and_punctuation_do_not_matter(engine, message):
-    assert engine.respond(message).intent == "fever_symptoms"
+    assert engine.respond(message).intent == "cold_symptoms"
 
 
 @pytest.mark.parametrize("message", ["", "   ", "???", "asdf qwerty", "नमस्ते", "🤒"])
@@ -63,6 +72,49 @@ def test_safety_rules_take_priority(engine):
 
 def test_safety_rules_cover_the_end_of_long_messages(engine):
     assert engine.respond("I have a cold. " * 100 + "I can't breathe").kind == "emergency"
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "how much paracetamol for dengue",
+        "what is the dose of azithromycin for typhoid",
+        "can i take ibuprofen with malaria tablets",
+        "how many tablets of metformin for diabetes",
+    ],
+)
+def test_naming_a_disease_never_gets_a_dose(engine, message):
+    assert engine.respond(message).intent == "medication_safety"
+
+
+def test_urgent_advice_comes_before_background(engine):
+    asked = engine.respond("what are the symptoms of a stroke")
+    assert asked.kind == "emergency" and "112" in asked.text and "Stroke" in asked.details
+    happening = engine.respond("my father is having a stroke")
+    assert happening.kind == "emergency" and not happening.details
+
+
+@pytest.mark.parametrize(
+    "message", ["a snake bit my son", "he has heat stroke", "scorpion sting on my foot"]
+)
+def test_local_emergencies(engine, message):
+    assert engine.respond(message).kind == "emergency"
+
+
+def test_food_poisoning_is_not_treated_as_poisoning(engine):
+    assert engine.respond("how do I treat food poisoning").kind == "answer"
+    assert engine.respond("my child swallowed poison").kind == "emergency"
+
+
+def test_unclear_messages_get_suggestions(engine):
+    assert "Malaria" in engine.respond("maleria").suggestions
+    for name in engine.respond("my knee hurts").suggestions:
+        assert engine.respond(f"Tell me about {name}").kind == "answer"
+
+
+def test_plain_text_has_no_markdown(engine):
+    text = plain_text(engine.respond("what is ringworm"))
+    assert "Ringworm" in text and "**" not in text
 
 
 def test_replies_never_diagnose():
@@ -94,12 +146,28 @@ def test_dataset_shape():
     assert np.all(labels.sum(axis=1) == 1)
 
 
-def test_failed_save_keeps_the_old_model(tmp_path):
-    class BrokenModel:
-        def save(self, path):
-            raise OSError("disk full")
+def test_failed_save_keeps_the_old_model(tmp_path, monkeypatch):
+    def full_disk(*args, **kwargs):
+        raise OSError("disk full")
 
+    monkeypatch.setattr(np, "savez", full_disk)
     (tmp_path / METADATA_FILE).write_text("old")
     with pytest.raises(OSError):
-        save(BrokenModel(), {}, tmp_path)
+        save({}, {}, tmp_path)
     assert (tmp_path / METADATA_FILE).read_text() == "old"
+
+
+def test_apps_run_without_tensorflow():
+    """TensorFlow needs more memory than the free hosts give."""
+    code = (
+        "import sys; sys.modules['tensorflow'] = None; from medbot import ChatEngine; "
+        "assert ChatEngine.load().respond('I have a runny nose').intent == 'cold_symptoms'"
+    )
+    subprocess.run([sys.executable, "-c", code], check=True, cwd=ROOT)
+
+
+def test_trained_model_can_be_saved_and_loaded(tmp_path):
+    features, labels, vocabulary, classes = build_dataset(INTENTS)
+    weights = fit(features, labels, epochs=20)
+    save(weights, {"vocabulary": vocabulary, "classes": classes}, tmp_path)
+    assert ChatEngine.load(tmp_path).respond("I have a runny nose").intent == "cold_symptoms"

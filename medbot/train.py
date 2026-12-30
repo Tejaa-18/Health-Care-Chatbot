@@ -1,4 +1,7 @@
-"""Train the intent classifier: ``python -m medbot.train``."""
+"""Train the intent classifier: ``python -m medbot.train``.
+
+This needs TensorFlow (``requirements-dev.txt``). The apps don't.
+"""
 
 import argparse
 import hashlib
@@ -9,7 +12,8 @@ from pathlib import Path
 
 import numpy as np
 
-from medbot.engine import METADATA_FILE, MODEL_FILE, ChatEngine, load_intents
+from medbot.engine import METADATA_FILE, MODEL_FILE, ChatEngine, build_network, load_intents
+from medbot.library import Library
 from medbot.paths import EVALUATION_PATH, INTENTS_PATH, MODEL_DIR
 from medbot.text import tokenize, vectorize
 
@@ -33,8 +37,8 @@ def build_dataset(intents: list[dict]) -> tuple[np.ndarray, np.ndarray, list[str
     return features, labels, vocabulary, classes
 
 
-def fit(features: np.ndarray, labels: np.ndarray, epochs: int = EPOCHS):
-    """Train and return a Keras model."""
+def fit(features: np.ndarray, labels: np.ndarray, epochs: int = EPOCHS) -> dict[str, np.ndarray]:
+    """Train the network with Keras and return its weights."""
     from tensorflow import keras
 
     keras.utils.set_random_seed(SEED)
@@ -52,7 +56,8 @@ def fit(features: np.ndarray, labels: np.ndarray, epochs: int = EPOCHS):
         metrics=["accuracy"],
     )
     model.fit(features, labels, epochs=epochs, batch_size=16, verbose=0)
-    return model
+    names = ("hidden_weights", "hidden_bias", "output_weights", "output_bias")
+    return dict(zip(names, model.get_weights(), strict=True))
 
 
 def evaluate(engine: ChatEngine, path: Path = EVALUATION_PATH) -> dict:
@@ -80,11 +85,11 @@ def evaluate(engine: ChatEngine, path: Path = EVALUATION_PATH) -> dict:
     }
 
 
-def save(model, metadata: dict, output: Path) -> None:
+def save(weights: dict[str, np.ndarray], metadata: dict, output: Path) -> None:
     """Write both files, replacing the old ones only once both are complete."""
     output.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output) as staging:
-        model.save(Path(staging) / MODEL_FILE)
+        np.savez(Path(staging) / MODEL_FILE, **weights)
         (Path(staging) / METADATA_FILE).write_text(
             json.dumps(metadata, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
@@ -103,11 +108,9 @@ def main() -> None:
     print(
         f"Training on {len(features)} phrases, {len(classes)} intents, {len(vocabulary)} words..."
     )
-    model = fit(features, labels, args.epochs)
+    weights = fit(features, labels, args.epochs)
 
-    engine = ChatEngine(
-        lambda batch: np.asarray(model(batch, training=False)), vocabulary, classes, intents
-    )
+    engine = ChatEngine(build_network(weights), vocabulary, classes, intents, Library.load())
     metrics = evaluate(engine)
     errors = metrics.pop("errors")
     metadata = {
@@ -116,7 +119,7 @@ def main() -> None:
         "patterns_sha256": patterns_digest(intents),
         "evaluation": metrics,
     }
-    save(model, metadata, args.output)
+    save(weights, metadata, args.output)
 
     print(f"Held-out accuracy, topics it covers:   {metrics['in_scope_accuracy']:.0%}")
     print(f"Held-out accuracy, topics to decline:  {metrics['out_of_scope_accuracy']:.0%}")

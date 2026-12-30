@@ -3,6 +3,8 @@
 !requirements.txt
 !medbot
 !data/intents.json
+!data/conditions.json
+!data/library.json.gz
 !models
 !.streamlit/config.toml
 **/__pycache__
